@@ -1,4 +1,7 @@
-### Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
+## Modding
+https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
+
+## Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
 
 Last Updated: September 11, 2024
 
