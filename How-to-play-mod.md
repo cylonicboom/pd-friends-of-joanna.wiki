@@ -1,0 +1,39 @@
+### Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
+
+Last Updated: September 10, 2024
+
+1. Download either the Windows or Linux artifact (**Github login required**)  
+   https://github.com/jonaeru/perfect_dark/actions/  
+   Click on the most recent link.
+
+   ![image](https://github.com/user-attachments/assets/b6f06ae7-63aa-4df5-91ac-f9802115117f)
+   ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
+
+2. Add your pd.ntsc-final ROM to the data folder
+
+3. The following mod folders are required (**Version may have been updated**)  
+   https://drive.google.com/drive/folders/1QHI5xADrdZCuufF28v4FelX9O65KHCEv
+   - mod_pdplus_solomulti_v4.zip
+   - mod_gex_mp_v3.zip
+
+4. Place folders (once unzipped, called `mod_pdplus_solomulti_v4` and `mod_gex_mp_v3`) into the same folder as `pd.exe`  
+   ![image](https://github.com/user-attachments/assets/b25f00bd-0b5e-4fc4-b90a-4304ac8b6aff)
+
+5. Create a `pd.bat` file  
+   `pd.exe --moddir mod_pdplus_solomulti_v4 --gexmoddir mod_gex_mp_v3`  
+
+   Copy the text above and hit Save As, then select All Files, type PD.bat  
+   When you save, the file extension needs to be .bat  
+   You can use this to launch the game.  
+
+6. Output `pd.log` (Optional)  
+   Add `--log` option  
+   `pd.exe --moddir mod_pdplus_solomulti_v4 --gexmoddir mod_gex_mp_v3 --log`  
+
+   No problem if the following are output.
+   ```
+   version: port-custom b6d0575 (i686-windows)
+
+    mod dir: ./mod_pdplus_solomulti_v4
+    gex mod dir: ./gex_mp/mod_gex_mp_v4_draft
+   ```
