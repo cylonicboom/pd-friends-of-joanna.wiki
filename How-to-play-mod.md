@@ -35,7 +35,7 @@ Last Updated: September 11, 2024
    version: port-custom b6d0575 (i686-windows)
 
     mod dir: ./mod_pdplus_solomulti_v4
-    gex mod dir: ./gex_mp/mod_gex_mp_v4_draft
+    gex mod dir: ./mod_gex_mp_v3
    ```
 
    version matches the first 7 digits of the following values in the action.  
