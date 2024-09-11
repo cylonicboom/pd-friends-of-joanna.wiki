@@ -19,10 +19,10 @@ Last Updated: September 11, 2024
 4. Place folders (once unzipped, called `mod_pdplus_solomulti_v4` and `mod_gex_mp_v3`) into the same folder as `pd.exe`  
    ![image](https://github.com/user-attachments/assets/b25f00bd-0b5e-4fc4-b90a-4304ac8b6aff)
 
-5. Create a `pd.bat` file  
+5. Create a text file  
    `pd.exe --moddir mod_pdplus_solomulti_v4 --gexmoddir mod_gex_mp_v3`  
 
-   Copy the text above and hit Save As, then select All Files, type PD.bat  
+   Copy the text above and hit Save As, then select All Files, type `PD.bat`  
    When you save, the file extension needs to be .bat  
    You can use this to launch the game.  
 
