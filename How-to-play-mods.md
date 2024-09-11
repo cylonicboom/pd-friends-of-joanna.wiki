@@ -6,10 +6,9 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 Last Updated: September 11, 2024
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
-   https://github.com/jonaeru/perfect_dark/actions/  
-   Click on the most recent link.
+   https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
+   URL changes with each update.
 
-   ![image](https://github.com/user-attachments/assets/b6f06ae7-63aa-4df5-91ac-f9802115117f)
    ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
 
 2. Add your pd.ntsc-final ROM to the data folder
@@ -33,13 +32,11 @@ Last Updated: September 11, 2024
    Add `--log` option  
    `pd.exe --moddir mod_pdplus_solomulti_v4 --gexmoddir mod_gex_mp_v3 --log`  
 
-   No problem if the following are output. If not loaded, `mod dir:`, `gex mod dir:` will not be output.
+   No problem if the following are output. If not loaded, `mod dir:`, `gex mod dir:` will not be output.  
+   `b6d0575` is the latest version.
    ```
    version: port-custom b6d0575 (i686-windows)
 
     mod dir: ./mod_pdplus_solomulti_v4
     gex mod dir: ./mod_gex_mp_v3
    ```
-
-   version matches the first 7 digits of the following values in the action.  
-   ![image](https://github.com/user-attachments/assets/dc22a9b1-3c59-451f-87ce-566a6e320afe)
