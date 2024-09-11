@@ -37,3 +37,6 @@ Last Updated: September 11, 2024
     mod dir: ./mod_pdplus_solomulti_v4
     gex mod dir: ./gex_mp/mod_gex_mp_v4_draft
    ```
+
+   version matches the first 7 digits of the following values in the action.  
+   ![image](https://github.com/user-attachments/assets/dc22a9b1-3c59-451f-87ce-566a6e320afe)
