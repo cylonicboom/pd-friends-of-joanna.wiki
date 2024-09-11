@@ -1,6 +1,6 @@
 ### Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
 
-Last Updated: September 10, 2024
+Last Updated: September 11, 2024
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/  
