@@ -33,7 +33,7 @@ Last Updated: September 11, 2024
    Add `--log` option  
    `pd.exe --moddir mod_pdplus_solomulti_v4 --gexmoddir mod_gex_mp_v3 --log`  
 
-   No problem if the following are output.
+   No problem if the following are output. If not loaded, `mod dir:`, `gex mod dir:` will not be output.
    ```
    version: port-custom b6d0575 (i686-windows)
 
