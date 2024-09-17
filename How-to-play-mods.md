@@ -3,13 +3,18 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 
 ## Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
 
-Last Updated: September 11, 2024
+Last Updated: September 17, 2024
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
    URL changes with each update.
 
    ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
+
+   I would delete the old version. If it has been deleted, please click on the latest link below.  
+   https://github.com/jonaeru/perfect_dark/actions/
+
+   ![image](https://github.com/user-attachments/assets/b6f06ae7-63aa-4df5-91ac-f9802115117f)
 
 2. Add your pd.ntsc-final ROM to the data folder
 
