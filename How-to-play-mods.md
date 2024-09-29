@@ -14,6 +14,8 @@ The following are the differences from the original mod.
   - [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
     - Original arena can be selected
     - Added "Random Multi" and "Random Solo"
+    - Fixes for multiplayer do not affect solo
+    - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
   - [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
     - Combat Simulator Arena only (Partially broken)
       - Caverns (broken water texture)
