@@ -22,7 +22,7 @@ The following are the differences from the original mod.
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
-   URL changes with each update. (Expires in 90 days by GitHub)
+   URL changes with each update. (**Expires in 90 days by GitHub**)
 
    ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
 
