@@ -3,7 +3,16 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 
 ## Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
 
-Last Updated: September 17, 2024
+Last Updated: September 29, 2024
+
+Differences from the original mod
+  - [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
+    - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
+    - Fixed Skedar and Dr. Carroll blood color, added injury sounds
+    - Presidents Clone body can be selected
+  - [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
+    - Original arena can be selected
+    - Added "Random Multi" and "Random Solo"
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
