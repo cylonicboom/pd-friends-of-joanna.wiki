@@ -15,6 +15,9 @@ Differences from the original mod
     - Added "Random Multi" and "Random Solo"
   - [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
     - Combat Simulator Arena only (Partially broken)
+      - Caverns (broken water texture)
+      - Fac Backzone (broken texture white wall)
+      - Train (broken texture white floor)
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
