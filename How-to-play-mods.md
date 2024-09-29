@@ -5,7 +5,8 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 
 Last Updated: September 29, 2024
 
-Differences from the original mod
+The following are the differences from the original mod.
+
   - [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
     - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
     - Fixed Skedar and Dr. Carroll blood color, added injury sounds
