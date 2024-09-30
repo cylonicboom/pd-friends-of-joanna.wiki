@@ -4,6 +4,9 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 ## Mod List
 
 - Carrington Institute Multi Mod
+  - [Source Code](https://github.com/jonaeru/perfect_dark/pull/9/files)
+/ [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/9263620852)
+/ [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/9263649719)
 - Perfect Dark Plus Mod
 - GoldenEye X 5e Multi Mod
 - Kakariko Village Mod
