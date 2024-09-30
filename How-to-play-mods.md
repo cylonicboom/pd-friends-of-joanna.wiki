@@ -29,22 +29,24 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 
 Last Updated: September 29, 2024
 
-The following are the differences from the original mod.
+### Differences From the Original Mod
 
-  - [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
-    - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
-    - Fixed Skedar and Dr. Carroll blood color, added injury sounds
-    - Presidents Clone body can be selected
-  - [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
-    - Original arena can be selected
-    - Added "Random Multi" and "Random Solo"
-    - Fixes for multiplayer do not affect solo
-    - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-  - [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
-    - Combat Simulator Arena only (Partially broken)
-      - Caverns (broken water texture)
-      - Fac Backzone (broken texture white wall)
-      - Train (broken texture white floor)
+- [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
+  - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
+  - Fixed Skedar and Dr. Carroll blood color, added injury sounds
+  - Presidents Clone body can be selected
+- [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
+  - Original arena can be selected
+  - Added "Random Multi" and "Random Solo"
+  - Fixes for multiplayer do not affect solo
+  - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
+  - Combat Simulator Arena only (Partially broken)
+    - Caverns (broken water texture)
+    - Fac Backzone (broken texture white wall)
+    - Train (broken texture white floor)
+
+### Step-by-Step Instruction
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
    https://github.com/jonaeru/perfect_dark/actions/runs/10765552543  
