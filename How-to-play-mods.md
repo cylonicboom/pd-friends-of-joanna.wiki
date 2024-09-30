@@ -2,7 +2,7 @@
 https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 
 ## Mod List
-Artifacts link changes with each update. (Expires in 90 days by GitHub)
+Artifacts link changes with each update. (Files expire in 90 days by Github)
 
 - Carrington Institute Multi Mod
   - [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/9263620852)
