@@ -12,6 +12,9 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 / [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/10387741225)
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11094233829)
 - GoldenEye X 5e Multi Mod
+  - [Source Code](https://github.com/jonaeru/perfect_dark/pull/5/files)
+/ [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/10121203487)
+/ [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11093562862)
 - Kakariko Village Mod
 - Perfect Dark Plus + All Solos in Multi Mod
 - Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod
