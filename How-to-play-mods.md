@@ -1,7 +1,16 @@
 ## Modding
 https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 
-## Perfect Dark Plus Mod + All Solos in Multi Mod + GoldenEye X (Multi) Mod
+## Mod List
+
+- Carrington Institute Multi Mod
+- Perfect Dark Plus Mod
+- GoldenEye X 5e Multi Mod
+- Kakariko Village Mod
+- Perfect Dark Plus + All Solos in Multi Mod
+- Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod
+
+## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod
 
 Last Updated: September 29, 2024
 
