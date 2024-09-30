@@ -8,7 +8,7 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 / [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/9263620852)
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/9263649719)
 - Perfect Dark Plus Mod
-  - [Source Code](https://github.com/jonaeru/perfect_dark/pull/1)
+  - [Source Code](https://github.com/jonaeru/perfect_dark/pull/1/files)
 / [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/10387741225)
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11094233829)
 - GoldenEye X 5e Multi Mod
