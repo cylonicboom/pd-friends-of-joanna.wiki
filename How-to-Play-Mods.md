@@ -28,6 +28,72 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/16/files)
 
+## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi + Kakariko Village Mod
+
+Last Updated: November 3, 2024
+
+### Differences From the Original Mod
+
+- [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
+  - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
+  - Fixed Skedar and Dr. Carroll blood color, added injury sounds
+  - Presidents Clone body can be selected
+- [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
+  - Original arena can be selected
+  - Added "Random Multi" and "Random Solo"
+  - Fixes for multiplayer do not affect solo
+  - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
+  - Combat Simulator Arena only (Partially broken)
+    - Caverns (broken water texture)
+    - Fac Backzone (broken texture white wall)
+    - Train (broken texture white floor)
+- [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village)
+  - Only Stormy
+
+### Step-by-Step Instruction
+
+1. Download either the Windows or Linux artifact (**Github login required**)  
+   https://github.com/jonaeru/perfect_dark/actions/runs/11649453383  
+   URL changes with each update. (**Expires in 90 days by GitHub**)
+
+   ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
+
+   I would delete the old version. If it has been deleted, please click on the latest link below.  
+   https://github.com/jonaeru/perfect_dark/actions/
+
+   ![image](https://github.com/user-attachments/assets/b6f06ae7-63aa-4df5-91ac-f9802115117f)
+
+2. Add your pd.ntsc-final ROM to the data folder
+
+3. The following mod folders are required (**Version may have been updated**)  
+   https://drive.google.com/drive/folders/1QHI5xADrdZCuufF28v4FelX9O65KHCEv
+   - mod_pdplus_solomulti_v6.zip
+   - mod_gex_mp_v4.zip
+   - mod_pdplus_kakariko_v1.zip
+
+4. Place folders (once unzipped, called `mod_pdplus_solomulti_v4` and `mod_gex_mp_v3`) into the same folder as `pd.exe`  
+   ![image](https://github.com/user-attachments/assets/b25f00bd-0b5e-4fc4-b90a-4304ac8b6aff)
+
+5. Create a bat file  
+   `pd.exe --moddir mod_pdplus_solomulti_v6 --gexmoddir mod_gex_mp_v4 --kakarikomoddir mod_pdplus_kakariko_v1`  
+
+   Copy the text above and hit Save As, then select All Files, type `PD.bat`  
+   When you save, the file extension needs to be .bat  
+   You can use this to launch the game.  
+
+6. Output `pd.log` (Optional)  
+   Add `--log` option  
+   `pd.exe --moddir mod_pdplus_solomulti_v6 --gexmoddir mod_gex_mp_v4 --kakarikomoddir mod_pdplus_kakariko_v1 --log`   
+
+   No problem if the following are output.
+   ```
+    mod dir: ./mod_pdplus_solomulti_v4
+    gex mod dir: ./mod_gex_mp_v3
+    kakariko mod dir: ./mod_pdplus_kakariko_v1
+   ```
+
+
 ## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod
 
 Last Updated: September 29, 2024
