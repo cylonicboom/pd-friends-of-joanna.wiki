@@ -43,12 +43,12 @@ Last Updated: November 3, 2024
   - Added "Random Multi" and "Random Solo"
   - Fixes for multiplayer do not affect solo
   - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by 00dark
   - Combat Simulator Arena only (Partially broken)
     - Caverns (broken water texture)
     - Fac Backzone (broken texture white wall)
     - Train (broken texture white floor)
-- [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village)
+- [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village) by Sogun
   - Only Stormy
 
 ### Step-by-Step Instruction
@@ -109,7 +109,7 @@ Last Updated: September 29, 2024
   - Added "Random Multi" and "Random Solo"
   - Fixes for multiplayer do not affect solo
   - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x)
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by 00dark
   - Combat Simulator Arena only (Partially broken)
     - Caverns (broken water texture)
     - Fac Backzone (broken texture white wall)
