@@ -72,7 +72,7 @@ Last Updated: November 3, 2024
    - mod_gex_mp_v4.zip
    - mod_pdplus_kakariko_v1.zip
 
-4. Place folders (once unzipped, called `mod_pdplus_solomulti_v4` and `mod_gex_mp_v3`) into the same folder as `pd.exe`  
+4. Place folders (once unzipped, called `mod_pdplus_solomulti_v6` and `mod_gex_mp_v4` and `mod_pdplus_kakariko_v1`) into the same folder as `pd.exe`  
    ![image](https://github.com/user-attachments/assets/b25f00bd-0b5e-4fc4-b90a-4304ac8b6aff)
 
 5. Create a bat file  
