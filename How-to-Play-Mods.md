@@ -93,8 +93,7 @@ Last Updated: November 3, 2024
     kakariko mod dir: ./mod_pdplus_kakariko_v1
    ```
 
-
-## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod
+## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod (OLD)
 
 Last Updated: September 29, 2024
 
