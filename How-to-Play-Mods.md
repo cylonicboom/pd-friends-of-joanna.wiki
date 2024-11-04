@@ -18,7 +18,13 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11093562862)
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/5/files)
 - Kakariko Village Mod
+  - [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/10299802233)
+/ ~Artifacts (port-net)~
+/ [Source Code](https://github.com/jonaeru/perfect_dark/pull/13/files)
 - All Solos in Multi Mod multi
+  - ~Artifacts (port)~
+/ ~Artifacts (port-net)~
+/ [Source Code](https://github.com/jonaeru/perfect_dark/pull/14/files)
 - Perfect Dark Plus + All Solos in Multi Mod
   - [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11109365323)
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11109548809)
