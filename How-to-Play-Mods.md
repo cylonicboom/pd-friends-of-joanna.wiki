@@ -161,9 +161,9 @@ Last Updated: September 29, 2024
 
 ```
 mpweaponrandomchoice {
-  0x01
-  0x02
-  0x03
+  0x01 # Falcon 2
+  0x02 # Falcon 2 (silencer)
+  0x03 # Falcon 2 (scope)
 }
 ```
 
