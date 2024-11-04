@@ -157,7 +157,15 @@ Last Updated: September 29, 2024
     gex mod dir: ./mod_gex_mp_v3
    ```
 
-## MP Weapons
+## MP Weapon Random Choice (modconfig)
+
+```
+mpweaponrandomchoice {
+  0x01
+  0x02
+  0x03
+}
+```
 
 | Index | Weapon |
 | --- | --- |
