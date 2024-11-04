@@ -156,3 +156,55 @@ Last Updated: September 29, 2024
     mod dir: ./mod_pdplus_solomulti_v4
     gex mod dir: ./mod_gex_mp_v3
    ```
+
+## MP Weapons
+
+| Index | Weapon |
+| --- | --- |
+| 0x00 | WEAPON_NONE             |
+| 0x01 | WEAPON_FALCON2          |
+| 0x02 | WEAPON_FALCON2_SILENCER |
+| 0x03 | WEAPON_FALCON2_SCOPE    |
+| 0x04 | WEAPON_MAGSEC4          |
+| 0x05 | WEAPON_MAULER           |
+| 0x06 | WEAPON_PHOENIX          |
+| 0x07 | WEAPON_DY357MAGNUM      |
+| 0x08 | WEAPON_DY357LX          |
+| 0x09 | WEAPON_CMP150           |
+| 0x0a | WEAPON_CYCLONE          |
+| 0x0b | WEAPON_CALLISTO         |
+| 0x0c | WEAPON_RCP120           |
+| 0x0d | WEAPON_LAPTOPGUN        |
+| 0x0e | WEAPON_DRAGON           |
+| 0x0f | WEAPON_K7AVENGER        |
+| 0x10 | WEAPON_AR34             |
+| 0x11 | WEAPON_SUPERDRAGON      |
+| 0x12 | WEAPON_SHOTGUN          |
+| 0x13 | WEAPON_REAPER           |
+| 0x14 | WEAPON_SNIPERRIFLE      |
+| 0x15 | WEAPON_FARSIGHT         |
+| 0x16 | WEAPON_DEVASTATOR       |
+| 0x17 | WEAPON_ROCKETLAUNCHER   |
+| 0x18 | WEAPON_SLAYER           |
+| 0x19 | WEAPON_COMBATKNIFE      |
+| 0x1a | WEAPON_CROSSBOW         |
+| 0x1b | WEAPON_TRANQUILIZER     |
+| 0x1c | WEAPON_GRENADE          |
+| 0x1d | WEAPON_NBOMB            |
+| 0x1e | WEAPON_TIMEDMINE        |
+| 0x1f | WEAPON_PROXIMITYMINE    |
+| 0x20 | WEAPON_REMOTEMINE       |
+| 0x21 | WEAPON_LASER            |
+| 0x22 | WEAPON_XRAYSCANNER      |
+| 0x23 | WEAPON_CLOAKINGDEVICE   |
+| 0x24 | WEAPON_COMBATBOOST      |
+| 0x25 | WEAPON_PP9I             |
+| 0x26 | WEAPON_CC13             |
+| 0x27 | WEAPON_KL01313          |
+| 0x28 | WEAPON_KF7SPECIAL       |
+| 0x29 | WEAPON_ZZT              |
+| 0x2a | WEAPON_DMC              |
+| 0x2b | WEAPON_AR53             |
+| 0x2c | WEAPON_RCP45            |
+| 0x2d | WEAPON_MPSHIELD         |
+| 0x2e | WEAPON_DISABLED         |
