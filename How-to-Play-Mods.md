@@ -29,7 +29,7 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
   - [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11109365323)
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11109548809)
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/15/files)
-- Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi + Kakariko Village Mod (crash sometimes, port-net does not work well)
+- All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP) (crash sometimes, port-net does not work well)
   - [Artifacts (port) (Only i686)](https://github.com/jonaeru/perfect_dark/actions/runs/11658491329)
 / [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11933157928)
 / ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
