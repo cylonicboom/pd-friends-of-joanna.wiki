@@ -31,7 +31,7 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/15/files)
 - All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (crash sometimes, port-net does not work well)
   - [Artifacts (port) (Only i686)](https://github.com/jonaeru/perfect_dark/actions/runs/11658491329)
-/ [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11988359117)
+/ [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11988633998)
 / ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/16/files)
 
@@ -62,7 +62,7 @@ Last Updated: November 24, 2024
 ### Step-by-Step Instruction
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
-   https://github.com/jonaeru/perfect_dark/actions/runs/11988359117  
+   https://github.com/jonaeru/perfect_dark/actions/runs/11988633998  
    URL changes with each update. (**Expires in 90 days by GitHub**)
 
    ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
