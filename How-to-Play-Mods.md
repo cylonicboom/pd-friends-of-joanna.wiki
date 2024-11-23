@@ -104,7 +104,7 @@ Last Updated: November 23, 2024
    --moddir mod_pdplus_solomulti_v7 ^
    --gexmoddir mod_gex_mp_v4 ^
    --kakarikomoddir mod_pdplus_kakariko_v1 ^
-   --darknoonmoddir mod_dark_noon_v1`
+   --darknoonmoddir mod_dark_noon_v1` ^
    --log
    ```
 
