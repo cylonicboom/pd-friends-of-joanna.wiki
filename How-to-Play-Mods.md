@@ -35,7 +35,7 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/16/files)
 
-## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc)
+## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
 
 Last Updated: November 23, 2024
 
