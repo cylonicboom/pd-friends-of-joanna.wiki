@@ -48,7 +48,7 @@ Last Updated: November 23, 2024
 - [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
   - Original arena can be selected
   - Added "Random Multi" and "Random Solo"
-  - Fixes for multiplayer do not affect solo
+  - Fixed for multiplayer do not affect solo
   - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
 - [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by 00dark
   - Combat Simulator Arena only (Partially broken)
@@ -62,7 +62,7 @@ Last Updated: November 23, 2024
 ### Step-by-Step Instruction
 
 1. Download either the Windows or Linux artifact (**Github login required**)  
-   https://github.com/jonaeru/perfect_dark/actions/runs/11933157928  
+   https://github.com/jonaeru/perfect_dark/actions/runs/11966033108  
    URL changes with each update. (**Expires in 90 days by GitHub**)
 
    ![image](https://github.com/user-attachments/assets/f56e7c16-8fb4-4f5e-816b-04484faec604)
@@ -76,29 +76,44 @@ Last Updated: November 23, 2024
 
 3. The following mod folders are required (**Version may have been updated**)  
    https://drive.google.com/drive/folders/1QHI5xADrdZCuufF28v4FelX9O65KHCEv
-   - mod_pdplus_solomulti_v6.zip
+   - mod_pdplus_solomulti_v7.zip
    - mod_gex_mp_v4.zip
    - mod_pdplus_kakariko_v1.zip
+   - mod_dark_noon_v1.zip
 
-4. Place folders (once unzipped, called `mod_pdplus_solomulti_v6` and `mod_gex_mp_v4` and `mod_pdplus_kakariko_v1`) into the same folder as `pd.exe`  
+4. Place folders (once unzipped, called `mod_pdplus_solomulti_v7` and `mod_gex_mp_v4` and `mod_pdplus_kakariko_v1` and `mod_dark_noon_v1`) into the same folder as `pd.exe`  
    ![image](https://github.com/user-attachments/assets/b25f00bd-0b5e-4fc4-b90a-4304ac8b6aff)
 
 5. Create a bat file  
-   `pd.exe --moddir mod_pdplus_solomulti_v6 --gexmoddir mod_gex_mp_v4 --kakarikomoddir mod_pdplus_kakariko_v1`  
+   ```
+   pd.x86_64.exe ^
+   --moddir mod_pdplus_solomulti_v7 ^
+   --gexmoddir mod_gex_mp_v4 ^
+   --kakarikomoddir mod_pdplus_kakariko_v1 ^
+   --darknoonmoddir mod_dark_noon_v1`
+   ```
 
    Copy the text above and hit Save As, then select All Files, type `PD.bat`  
    When you save, the file extension needs to be .bat  
    You can use this to launch the game.  
 
 6. Output `pd.log` (Optional)  
-   Add `--log` option  
-   `pd.exe --moddir mod_pdplus_solomulti_v6 --gexmoddir mod_gex_mp_v4 --kakarikomoddir mod_pdplus_kakariko_v1 --log`   
-
-   No problem if the following are output.
+   Add `--log` option   
    ```
-    mod dir: ./mod_pdplus_solomulti_v4
-    gex mod dir: ./mod_gex_mp_v3
+   pd.x86_64.exe ^
+   --moddir mod_pdplus_solomulti_v7 ^
+   --gexmoddir mod_gex_mp_v4 ^
+   --kakarikomoddir mod_pdplus_kakariko_v1 ^
+   --darknoonmoddir mod_dark_noon_v1`
+   --log
+   ```
+
+   No problem if the following are output to `pd.log`.
+   ```
+    mod dir: ./mod_pdplus_solomulti_v7
+    gex mod dir: ./mod_gex_mp_v4
     kakariko mod dir: ./mod_pdplus_kakariko_v1
+    darknoon mod dir: ./mod_dark_noon_v1
    ```
 
 ## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi Mod (OLD)
