@@ -35,9 +35,9 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/16/files)
 
-## Perfect Dark Plus + All Solos in Multi + GoldenEye X 5e Multi + Kakariko Village Mod
+## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc)
 
-Last Updated: November 20, 2024
+Last Updated: November 23, 2024
 
 ### Differences From the Original Mod
 
@@ -57,6 +57,7 @@ Last Updated: November 20, 2024
     - Train (broken texture white floor)
 - [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village) by Sogun
   - Only Stormy
+- Dark Noon by MRKane
 
 ### Step-by-Step Instruction
 
