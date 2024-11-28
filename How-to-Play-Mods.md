@@ -50,7 +50,7 @@ Last Updated: November 24, 2024
   - Added "Random Multi" and "Random Solo"
   - Fixed for multiplayer do not affect solo
   - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by 00dark
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by Wreck
   - Combat Simulator Arena only (Partially broken)
     - Caverns (broken water texture)
     - Fac Backzone (broken texture white wall)
@@ -131,7 +131,7 @@ Last Updated: September 29, 2024
   - Added "Random Multi" and "Random Solo"
   - Fixes for multiplayer do not affect solo
   - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by 00dark
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by Wreck
   - Combat Simulator Arena only (Partially broken)
     - Caverns (broken water texture)
     - Fac Backzone (broken texture white wall)
