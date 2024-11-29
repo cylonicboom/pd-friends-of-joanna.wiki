@@ -97,8 +97,8 @@ The following mods are merged.
 
 ### MP Weapon Random Choice
 
-I added the mod feature that allows you to choice a combat simulator random weapon. (WIP)
-I really wish I could have created a settings screen on the game, but it was difficult for me and I wasn't sure if the settings could be saved, so I decided to use modconfig for now.
+I added the mod feature that allows you to choice a combat simulator random weapon. (WIP)  
+I really wish I could have created a settings screen on the game, but it was difficult for me and I wasn't sure if the settings could be saved, so I decided to use modconfig for now.  
 For example, X-Ray Scanner or Shield can be excluded from random weapons.
 
 Add the following to `mod_pd+_solos_gex/modconfig.txt`  
