@@ -93,7 +93,7 @@ The following mods are merged.
     darknoon mod dir: ./mods/mod_dark_noon
    ```
 
-### Choice a combat simulator random weapon
+### MP Weapon Random Choice
 
 I added the mod feature that allows you to choice a combat simulator random weapon. (WIP)
 I really wish I could have created a settings screen on the game, but it was difficult for me and I wasn't sure if the settings could be saved, so I decided to use modconfig for now.
