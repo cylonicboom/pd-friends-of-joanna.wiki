@@ -73,7 +73,9 @@ The following mods are merged.
    ![image](https://github.com/user-attachments/assets/88f35dcb-61f3-44eb-b48e-244060eef1b6)
 
 3. Download the mod folders  
-   https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf
+   https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf (created by Jonaeru)  
+   or https://drive.google.com/file/d/1wNugFKl-ITXsz7wyjVzbVJgQwDub1Nb_/view?usp=sharing (created by Atari-Dude)  
+   Atari-Dude mods are updated frequently, so it is recommended to check back periodically.
 
 4. Unzip the zip file and place the "mods" folder as is  
    mods\mod_dark_noon  
