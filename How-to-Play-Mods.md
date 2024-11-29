@@ -51,6 +51,7 @@ The following mods are merged.
   - Original arena can be selected
   - Added "Random Multi" and "Random Solo"
   - Fixed for multiplayer do not affect solo
+  - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
 - [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by Wreck
   - Multiplayer maps only (partially broken)
 - [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village) by Sogun
