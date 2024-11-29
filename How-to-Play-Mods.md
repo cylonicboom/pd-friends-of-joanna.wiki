@@ -37,6 +37,63 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 
 ## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
 
+Last Updated: November 30, 2024
+
+### Differences From the Original Mod
+
+The following mods are merged.
+
+- [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
+  - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
+  - Fixed Skedar and Dr. Carroll blood color, added injury sounds
+  - Presidents Clone body can be selected
+- [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
+  - Original arena can be selected
+  - Added "Random Multi" and "Random Solo"
+  - Fixed for multiplayer do not affect solo
+- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by Wreck
+  - Multiplayer maps only (partially broken)
+- [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village) by Sogun
+  - Stormy map only
+- Dark Noon by MRKane (not released)
+  - Valley map only
+
+### Step-by-Step Instruction
+
+1. Download the latest release files  
+   https://github.com/jonaeru/perfect_dark/releases
+   ![image](https://github.com/user-attachments/assets/64b3e09f-ca96-4486-b4c7-361f1de0d2c6)
+
+2. Put Perfect Dark ROM in the "data" folder (ROM must be in .z64 format)
+
+3. Rename the Perfect Dark ROM  
+   For US: pd.ntsc-final.z64  
+   For JP: pd.jpn-final.z64  
+   ![image](https://github.com/user-attachments/assets/88f35dcb-61f3-44eb-b48e-244060eef1b6)
+
+3. Download the mod folders  
+   https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf
+
+4. Unzip the zip file and place the "mods" folder as is  
+   mods\mod_dark_noon  
+   mods\mod_gex  
+   mods\mod_kakariko  
+   mods\mod_pd+_solos_gex  
+
+5. Run the bat file  
+   Note: The 64-bit version has just been created, and the 32-bit version is relatively more stable.
+   ![image](https://github.com/user-attachments/assets/1cad9a12-0e88-4f97-9d18-911e7cdcb89a)
+
+6. No problem if the following are output to `pd.log`  
+   ```
+    mod dir: ./mods/mod_pd+_solos_gex
+    gex mod dir: ./mods/mod_gex
+    kakariko mod dir: ./mods/mod_kakariko
+    darknoon mod dir: ./mods/mod_dark_noon
+   ```
+
+## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP) (OLD)
+
 Last Updated: November 24, 2024
 
 ### Differences From the Original Mod
