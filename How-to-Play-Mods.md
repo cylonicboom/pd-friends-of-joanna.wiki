@@ -65,17 +65,24 @@ The following mods are merged.
    https://github.com/jonaeru/perfect_dark/releases
    ![image](https://github.com/user-attachments/assets/64b3e09f-ca96-4486-b4c7-361f1de0d2c6)
 
-2. Put Perfect Dark ROM in the "data" folder (ROM must be in .z64 format)
+2. Put Perfect Dark ROM in the "data" folder (ROM must be in .z64 format)  
+   US: `Perfect Dark (U) (V1.1) [!].z64`  
+   EU: `Perfect Dark (E) (M5) [!].z64`  
+   JP: `Perfect Dark (J) [!].z64`
 
 3. Rename the Perfect Dark ROM  
-   For US: pd.ntsc-final.z64  
-   For JP: pd.jpn-final.z64  
-   ![image](https://github.com/user-attachments/assets/88f35dcb-61f3-44eb-b48e-244060eef1b6)
+   US: `pd.ntsc-final.z64`  
+   EU: `pd.pal-final.z64`  
+   JP: `pd.jpn-final.z64`  
+   ![image](https://github.com/user-attachments/assets/47a0d3ba-b2d1-4692-a05b-adb64f28d492)
 
 3. Download the mod folders  
-   https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf (created by Jonaeru)  
-   or https://drive.google.com/file/d/1wNugFKl-ITXsz7wyjVzbVJgQwDub1Nb_/view?usp=sharing (created by Atari-Dude)  
-   Atari-Dude mods are updated frequently, so it is recommended to check back periodically.
+   Please download all_in_one_mods zip file.  
+   https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf
+
+   Or you can also use the mod folders created by Atari-Dude.  
+   Atari-Dude mods are updated frequently, so it is recommended to check back periodically.  
+   https://drive.google.com/file/d/1wNugFKl-ITXsz7wyjVzbVJgQwDub1Nb_/view?usp=sharing
 
 4. Unzip the zip file and place the "mods" folder as is  
    mods\mod_dark_noon  
@@ -84,8 +91,8 @@ The following mods are merged.
    mods\mod_pd+_solos_gex  
 
 5. Run the bat file  
-   Note: The 64-bit version has just been created, and the 32-bit version is relatively more stable.
-   ![image](https://github.com/user-attachments/assets/1cad9a12-0e88-4f97-9d18-911e7cdcb89a)
+   Note: The 64-bit version has just been created, and the 32-bit version is relatively more stable.  
+   ![image](https://github.com/user-attachments/assets/68daf750-139c-4ff2-9465-5251805987ff)
 
 6. No problem if the following are output to `pd.log`  
    ```
