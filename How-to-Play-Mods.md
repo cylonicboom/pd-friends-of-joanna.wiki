@@ -37,27 +37,7 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 
 ## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
 
-Last Updated: November 30, 2024
-
-### Differences From the Original Mod
-
-The following mods are merged.
-
-- [Perfect Dark Plus](http://n64vault.com/pd-multi-levels:perfect-dark-plus) by Wreck
-  - Fixed Skedar left arm, Dr. Carroll left arm hitbox. (Thank you so much, Wreck)
-  - Fixed Skedar and Dr. Carroll blood color, added injury sounds
-  - Presidents Clone body can be selected
-- [All Solos in Multi](http://n64vault.com/pd-multi-levels:all-solos-in-multi) by 00dark
-  - Original arena can be selected
-  - Added "Random Multi" and "Random Solo"
-  - Fixed for multiplayer do not affect solo
-  - Fixed the collision in Carrington Villa Multi (can climb roof). (Thank you so much, Atari-Dude)
-- [GoldenEye X](http://n64vault.com/pd-multi-levels:goldeneye-x) by Wreck
-  - Multiplayer maps only (partially broken)
-- [Kakariko Village](http://n64vault.com/pd-multi-levels:kakariko-village) by Sogun
-  - Stormy map only
-- Dark Noon by MRKane (not released)
-  - Valley map only
+Last Updated: December 1, 2024
 
 ### Step-by-Step Instruction
 
