@@ -37,12 +37,12 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 
 ## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
 
-Last Updated: December 1, 2024
+Last Updated: December 28, 2024
 
 ### Step-by-Step Instruction
 
 1. Download the latest release files  
-   https://github.com/jonaeru/perfect_dark/releases
+   https://github.com/jonaeru/perfect_dark/releases/tag/allinone-latest
    ![image](https://github.com/user-attachments/assets/64b3e09f-ca96-4486-b4c7-361f1de0d2c6)
 
 2. Put Perfect Dark ROM in the "data" folder (ROM must be in .z64 format)  
