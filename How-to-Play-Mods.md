@@ -39,7 +39,8 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 
 Last Updated: February 9, 2024
 
-MP Select Random Weapon Mod feature was removed in v0.3.0 because it was added to the game.
+MP Select Random Weapon Mod feature was removed in v0.3.0 because it was added to the game.  
+Also, the mod folder "mod_pd+_solos_gex" was renamed to "mod_allinone".
 
 ### Step-by-Step Instruction
 
