@@ -30,10 +30,8 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
 / [Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11109548809)
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/15/files)
 - All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc)
-  - [Artifacts (port) (Only i686)](https://github.com/jonaeru/perfect_dark/actions/runs/11658491329)
-/ [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/11988633998)
-/ ~[Artifacts (port-net)](https://github.com/jonaeru/perfect_dark/actions/runs/11101713794)~
-/ [Source Code](https://github.com/jonaeru/perfect_dark/pull/16/files)
+  - [Release](https://github.com/jonaeru/perfect_dark/releases/tag/allinone-latest)
+/ [Source Code](https://github.com/jonaeru/perfect_dark/pull/24/files)
 
 ## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
 
