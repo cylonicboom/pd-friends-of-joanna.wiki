@@ -33,9 +33,9 @@ Download expires in 90 days by GitHub. If it has expired, you will need to build
   - [Release](https://github.com/jonaeru/perfect_dark/releases/tag/allinone-latest)
 / [Source Code](https://github.com/jonaeru/perfect_dark/pull/24/files)
 
-## All in One Mod (PD Plus, All Solos in Multi, GEX Multi, etc) (WIP)
+## How to Play All in One Mod
 
-Last Updated: February 9, 2024
+Last Updated: May 2, 2024
 
 MP Select Random Weapon Mod feature was removed in v0.3.0 because it was added to the game.  
 Also, the mod folder "mod_pd+_solos_gex" was renamed to "mod_allinone".
@@ -66,10 +66,7 @@ Also, the mod folder "mod_pd+_solos_gex" was renamed to "mod_allinone".
    https://drive.google.com/file/d/1wNugFKl-ITXsz7wyjVzbVJgQwDub1Nb_/view?usp=sharing
 
 4. Unzip the zip file and place the "mods" folder as is  
-   mods\mod_allinone  
-   mods\mod_dark_noon  
-   mods\mod_gex  
-   mods\mod_kakariko  
+   ![image](https://github.com/user-attachments/assets/4d294f49-eba4-444b-b2c3-ab377cdcb69e)
 
 5. Run the bat file  
    Note: The 64-bit version has just been created, and the 32-bit version is relatively more stable.  
