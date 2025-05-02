@@ -39,8 +39,6 @@ Artifactsリンクは定期的に更新し、古いバージョンは削除し�
 
 最終更新日：2025/05/02
 
-### 手順
-
 1. 最新のリリースファイルのダウンロード  
    以下URLより、最新のリリースファイルをダウンロードしてください。  
    https://github.com/jonaeru/perfect_dark/releases/tag/allinone-latest
