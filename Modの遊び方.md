@@ -60,7 +60,7 @@ All in One Modについては、Releaseページを用意したので有効期�
    以下URLより、最新の「all_in_one_mods」のzipファイルをダウンロードしてください。  
    https://drive.google.com/drive/folders/1eo_SBUDaGa4LNByWj8fbiWrr8ny471Hf
 
-   もしくは、Atari-Dude氏が作成しているModファイルも利用可能です。（定期的に更新されています）  
+   もしくは、Atari-Dude氏が作成しているModファイルも使用可能です。（定期的に更新されています）  
    https://drive.google.com/file/d/1wNugFKl-ITXsz7wyjVzbVJgQwDub1Nb_/view?usp=sharing
 
 4. 「all_in_one_mods」のzipファイルを展開し、「mods」フォルダを配置  
