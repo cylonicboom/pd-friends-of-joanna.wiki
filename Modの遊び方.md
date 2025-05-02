@@ -67,6 +67,7 @@ All in One Modについては、Releaseページを用意したので有効期�
    ![image](https://github.com/user-attachments/assets/4d294f49-eba4-444b-b2c3-ab377cdcb69e)
 
 5. バッチファイルを実行  
+   該当の言語のファイルを実行してください。（exeファイルではなくbatファイルを実行してください）  
    64ビット版は最近作成されました。問題がある場合は32ビット版をご使用ください。    
    ![image](https://github.com/user-attachments/assets/68daf750-139c-4ff2-9465-5251805987ff)
 
