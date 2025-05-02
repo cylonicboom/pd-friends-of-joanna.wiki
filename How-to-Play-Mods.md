@@ -40,8 +40,6 @@ Last Updated: May 2, 2024
 MP Select Random Weapon Mod feature was removed in v0.3.0 because it was added to the game.  
 Also, the mod folder "mod_pd+_solos_gex" was renamed to "mod_allinone".
 
-### Step-by-Step Instruction
-
 1. Download the latest release files  
    https://github.com/jonaeru/perfect_dark/releases/tag/allinone-latest
    ![image](https://github.com/user-attachments/assets/64b3e09f-ca96-4486-b4c7-361f1de0d2c6)
