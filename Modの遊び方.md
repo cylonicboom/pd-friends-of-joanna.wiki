@@ -5,7 +5,8 @@ https://github.com/fgsfdsfgs/perfect_dark/wiki/Modding
 ## Mod一覧
 私が作成したModの一覧です。  
 Artifactsリンクは定期的に更新し、古いバージョンは削除しています。  
-また、GitHubによって90日で有効期限切れとなってしまうため、その場合は自身でビルドする必要があります。
+また、GitHubによって90日で有効期限切れとなってしまうため、その場合は自身でビルドする必要があります。  
+All in One Modについては、Releaseページを用意したので有効期限切れにはなりません。
 
 - Carrington Institute Multi Mod
   - [Artifacts (port)](https://github.com/jonaeru/perfect_dark/actions/runs/9263620852)
