@@ -1,6 +1,4 @@
-This wiki contains user and mod-author documentation for Friends of Joanna, a Perfect Dark PC port mod by Jonaeru.
-
-The pages here describe Friends of Joanna as additions on top of the upstream PC `port` branch and decomp `master` baseline.
+This wiki contains user and mod-author documentation for Perfect Dark / Friends of Joanna
 
 ## Start Here
 
