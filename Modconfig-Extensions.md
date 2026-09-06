@@ -68,13 +68,18 @@ After changing selectable heads or bodies, rebuild `mpHeadsAndBodiesTable.dat` f
 ```text
 stage 0x26 {
     setupfile "UsetupdishZ"
-    use_mod_files 1
 }
 ```
 
-Common keys include `setupfile`, `bgfile`, `tilesfile`, `padsfile`, `mpsetupfile`, `music`, `weather`, `alarm`, `extragunmem`, `allocation`, `use_mod_files`, and `force_vanilla`.
+Common keys include `setupfile`, `bgfile`, `tilesfile`, `padsfile`, `mpsetupfile`, `music`, `weather`, `alarm`, `extragunmem`, and `allocation`.
 
 Any named file must resolve through the mod's filetable.
+
+### Retired keys
+
+`use_mod_files` and `force_vanilla` are **retired and have no effect**. Both were per-stage overrides of an engine-wide switch that fojo never sets, so neither has changed what loads for some time. They are still parsed and ignored with a warning for one release so older configs keep loading, and are removed after that.
+
+There is no replacement. A stage block that names no file already loads vanilla for that field.
 
 ## Arenas and Arena Groups
 
