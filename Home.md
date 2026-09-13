@@ -21,3 +21,5 @@ This wiki contains user and mod-author documentation for Perfect Dark / Friends 
 
 - [ImGui Debugger](ImGui-Debugger.md)
 - [Challenge 7 Bug](Challenge-7-Bug.md)
+- [Spawn Pad Crash](Spawn-Pad-Crash.md) — fixed in 0.4.0; why it only showed
+  up on Windows
