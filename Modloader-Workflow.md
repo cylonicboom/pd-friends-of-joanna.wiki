@@ -43,6 +43,38 @@ This is a practical compatibility rule: if a mod is purely additive and does not
 
 A related design goal is to make engine-level modding support available through the Perfect Dark KAI Lua framework so that mod authors do not need to fork the whole game just to add behavior that belongs in the engine layer. The intent is to reduce the environmental pressure that causes so many mods to become forks in the first place.
 
+## What Actually Collides
+
+"Mods have to stay out of each other's way" is true of less than it sounds like,
+and being precise about it is the difference between a rule authors can follow
+and a warning they ignore. There are three kinds of collision and they have
+three different owners.
+
+**Addresses do not collide, by design.** A mod's model bytes carry texture ids
+that are local to that mod, and the loader remaps them per mod when the model
+loads. File ids carry their owner in their high bits. So two mods can pick the
+same numbers, neither needs to know the other exists at build time, and nothing
+has to be coordinated. This is what the folder-based loader bought, and it is the
+thing most often assumed to be a problem when it is not.
+
+**Names do collide, and nothing tells you.** Head and body names, stage claims
+and ROM source ids are matched by string, and none of those tables carries an
+owner column. A repeat is a **silent replace** — the later mount wins, and there
+is no warning and no log line. Source ids are worse than they look: they are
+compared on their first 15 characters only, so two ids that differ after that are
+one id, and the second mod's entries then read from the first mod's ROM. This is
+the only place where authors genuinely do have to coordinate, and it stays true
+until the engine carries owners on those tables.
+
+**The texture budget collides and no coordination can fix it.** Texture slots
+come from one shared pool of 496. An author cannot know at build time whether
+their pack fits, because it depends on what else is loaded. Only the engine can
+change that.
+
+Which is why the person assembling a distribution carries the last two: they are
+the only one who sees the combination. [Checking a Set of Mods](Modset-Check.md)
+is the tool for it.
+
 ## Responsibility Split
 
 Players are responsible for supplying their ROM, installing complete mod folders, and reporting logs when something fails.
@@ -70,7 +102,29 @@ mod_foo_filetable.json       # source manifest
 mod_foo_texmap.json          # persistent source texture map
 ```
 
-`pdt build-mod-filetable mod_foo --output ./mod_foo` is the important v4 build step for a standalone mod folder. `pdt merge-filetables` is still useful for combined release/global tables, but it does not replace the per-mod fragment workflow.
+`pd-fojo/tools/mkfiletable` is the v4 build step for a standalone mod folder, and is the canonical writer:
+
+```sh
+mkfiletable mod_foo --workspace <mod-dir> --output <mod-dir> \
+    --vanilla docker-caroll/share/pd-<romid>/files.json --rom-dir <where your ROMs are>
+```
+
+`pdt build-mod-filetable` does the same job in Python and is being retired; two
+producers of one format is exactly the duplication this pipeline is trying to
+lose. Two differences while both exist: `mkfiletable` **stops** when a companion
+ROM is missing where `pdt` dropped the entry and carried on, and
+`pdt build-mod-filetable --mod-dir <dir>` **silently ignores `--output`** and
+writes into the live mod folder, so point it at a scratch copy.
+
+`mkfiletable` also refuses several things `pdt` will write without complaint — a
+ROM source id longer than the engine's 15-character buffer, and texture maps with
+holes or duplicate slots. If a fragment came from `pdt`, it may carry them.
+
+`pdt merge-filetables` builds the global overlay table, which is being retired and
+which nothing ships. It does not replace the per-mod fragment workflow.
+
+Before packaging a release, run [modsetcheck](Modset-Check.md) over the mod
+folders as a set.
 
 ## Known Gaps and Issues
 

@@ -22,9 +22,15 @@ It should point into `docker-caroll/bin`.
 
 ## Tool Map
 
+These live in two places. `mkfiletable` and `modsetcheck` are C, built with
+plain `make` from `pd-fojo/tools/<name>/`; everything else is `pdt`, in
+`docker-caroll/bin`.
+
 | Tool | Purpose |
 |---|---|
-| `pdt build-mod-filetable` | Build one mod's `filetable.dat` fragment. |
+| `mkfiletable` | Build one mod's `filetable.dat` fragment. **The canonical writer.** |
+| `modsetcheck` | Check a whole set of mods before shipping — see [Checking a Set of Mods](Modset-Check.md). |
+| `pdt build-mod-filetable` | The same build in Python. Being retired; see below. |
 | `pdt merge-filetables` | Merge several mod manifests into a release table. |
 | `pdt gendat` | Convert filetable JSON directly to binary `.dat`. |
 | `pdt genjson` | Generate starter filetable JSON from a ROM. |
@@ -42,16 +48,30 @@ It should point into `docker-caroll/bin`.
 This is the normal v4 modloader build path for a standalone mod folder. It produces the per-mod PDFT fragment that the runtime loads from `<moddir>/filetable.dat`.
 
 ```sh
-cd pd-fojo-basedir/data/mods
-pdt build-mod-filetable mod_fojo \
-    --workspace . \
-    --output ./mod_fojo \
-    --rom-search-dir ../..
+cd pd-fojo/tools/mkfiletable && make
+./mkfiletable mod_fojo \
+    --workspace <path>/data/mods/mod_fojo \
+    --output   <path>/data/mods/mod_fojo \
+    --vanilla  docker-caroll/share/pd-<romid>/files.json \
+    --rom-dir  <path>/data
 ```
 
-Run this after changing `<mod>_filetable.json`, adding/removing registered files, changing companion ROM sources, or adding model texture IDs.
+Run this after changing `<mod>_filetable.json`, adding or removing registered files, changing companion ROM sources, or adding model texture IDs.
 
-Use `--output ./mod_fojo` so the runtime loads `mod_fojo/filetable.dat`. Without `--output`, it is easy to write to a nested directory that the game will not read.
+`--vanilla` is required as soon as any entry uses `replaces:`, and `--rom-dir` as soon as any entry sources bytes from a companion ROM. `mkfiletable` stops with a message naming the entry rather than quietly dropping it.
+
+The Python equivalent still exists and does the same job:
+
+```sh
+pdt build-mod-filetable mod_fojo --workspace . --output ./mod_fojo --rom-search-dir ../..
+```
+
+Two things to know about it. `pdt build-mod-filetable --mod-dir <dir>` **silently
+overrides `--output`** and writes into the live mod folder, so a run you meant to
+send somewhere else will overwrite the fragment you were about to compare against
+— use `--workspace` as above, or the C writer. And it will happily write fragments
+`mkfiletable` refuses: ROM source ids past the engine's 15-character buffer, and
+texture maps with holes or duplicate slots.
 
 ## Merge Mods For A Release
 

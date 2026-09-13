@@ -77,7 +77,7 @@ Any named file must resolve through the mod's filetable.
 
 ### Retired keys
 
-`use_mod_files` and `force_vanilla` are **retired and have no effect**. Both were per-stage overrides of an engine-wide switch that fojo never sets, so neither has changed what loads for some time. They are still parsed and ignored with a warning for one release so older configs keep loading, and are removed after that.
+`use_mod_files` and `force_vanilla` are **retired and have no effect**. Both were per-stage overrides of an engine-wide switch that fojo never sets, so neither has changed what loads for some time. They are still parsed and ignored with a warning so older configs keep loading. **The release they are surviving for is the next one.** After it ships they are removed outright, and a config that still names either will fail to parse — an unrecognised stage key aborts the whole file, not just that block. Update your configs now: deleting the line is the whole migration.
 
 There is no replacement. A stage block that names no file already loads vanilla for that field.
 
