@@ -45,7 +45,7 @@ The selected model is stored in the player's extended profile as `TeamAgentIndex
 
 Each player can use an MP profile. Friends of Joanna extends those profiles with Team Missions data such as selected operative model, handicap, lives display, and mission time display.
 
-See [Extended-INI-System.md](Extended-INI-System.md).
+See [Extended INI System](Extended-INI-System).
 
 ## Lives and Respawns
 

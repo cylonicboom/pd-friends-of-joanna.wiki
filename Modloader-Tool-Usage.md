@@ -5,7 +5,7 @@ These tools are for Friends of Joanna mod authors and release maintainers. Playe
 The tools build on the upstream `port`/`master` workflow by producing runtime artifacts for the PC-port modloader.
 
 For the full tool inventory, including build, ROM, container, binary-inspection,
-and decomp helper commands, see [Tooling Reference](Tooling-Reference.md).
+and decomp helper commands, see [Tooling Reference](Tooling-Reference).
 
 ## Activate The Workspace
 
@@ -32,7 +32,7 @@ are in `pd-fojo/tools/bin`.
 | Tool | Purpose |
 |---|---|
 | `mkfiletable` | Build one mod's `filetable.dat` fragment. **The canonical writer.** |
-| `modsetcheck` | Check a whole set of mods before shipping — see [Checking a Set of Mods](Modset-Check.md). |
+| `modsetcheck` | Check a whole set of mods before shipping — see [Checking a Set of Mods](Modset-Check). |
 | `pdt build-mod-filetable` | The same build in Python. Being retired; see below. |
 | `pdt merge-filetables` | Merge several mod manifests into a release table. |
 | `pdt gendat` | Convert filetable JSON directly to binary `.dat`. |

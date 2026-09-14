@@ -84,7 +84,7 @@ the task.
 | `missing-gexheads.py` | `pd-fojo/tools/bin/missing-gexheads.py` | Audit GoldenEye X character head coverage. |
 | `dumpalltextures.py` | `pd-fojo/tools/bin/dumpalltextures.py` | Dump texture data for inspection or conversion workflows. |
 
-See [Modloader Tool Usage](Modloader-Tool-Usage.md), [Modloader Workflow](Modloader-Workflow.md), and [Checking a Set of Mods](Modset-Check.md) for task-oriented examples.
+See [Modloader Tool Usage](Modloader-Tool-Usage), [Modloader Workflow](Modloader-Workflow), and [Checking a Set of Mods](Modset-Check) for task-oriented examples.
 
 ## ROM, Model, and Binary Inspection
 

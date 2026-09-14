@@ -16,7 +16,7 @@ This is the short, practical list for players and mod authors. The deep technica
 - The active `pd.ini` and save directory matter more than most people expect. A mod can appear “ignored” when the runtime is actually reading the wrong profile or default settings.
 - Custom stages need spawn commands in their setup. Without them there is no
   spawn data for the stage at all; before 0.4.0 that crashed the game outright
-  (see [Spawn Pad Crash](Spawn-Pad-Crash.md)), and it is now survivable rather
+  (see [Spawn Pad Crash](Spawn-Pad-Crash)), and it is now survivable rather
   than correct — you will be placed at the origin.
 - Team Mission content is still the least mature area. Mixed-role or edge-case setups may work inconsistently, and some combinations should be treated as experimental until confirmed.
 

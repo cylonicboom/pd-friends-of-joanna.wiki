@@ -46,4 +46,4 @@ AI lists do not have normal C-style `if` or `while` statements. They use labels 
 
 Team Missions expands the number and role of possible player-controlled characters. Any AI command that refers to `CHR_BOND`, `CHR_COOP`, `CHR_ANTI`, or `CHR_P1P2` may need special handling so scripts operate on the correct operative, co-operative players, counter-operative players, or all mission-side players.
 
-See [Team-Missions.md](Team-Missions.md) for player-facing behavior.
+See [Team Missions](Team-Missions) for player-facing behavior.

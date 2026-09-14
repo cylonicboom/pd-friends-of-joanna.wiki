@@ -72,7 +72,7 @@ their pack fits, because it depends on what else is loaded. Only the engine can
 change that.
 
 Which is why the person assembling a distribution carries the last two: they are
-the only one who sees the combination. [Checking a Set of Mods](Modset-Check.md)
+the only one who sees the combination. [Checking a Set of Mods](Modset-Check)
 is the tool for it.
 
 ## Responsibility Split
@@ -123,12 +123,12 @@ holes or duplicate slots. If a fragment came from `pdt`, it may carry them.
 `pdt merge-filetables` builds the global overlay table, which is being retired and
 which nothing ships. It does not replace the per-mod fragment workflow.
 
-Before packaging a release, run [modsetcheck](Modset-Check.md) over the mod
+Before packaging a release, run [modsetcheck](Modset-Check) over the mod
 folders as a set.
 
 ## Known Gaps and Issues
 
-This is the short operational list. For a quick player-facing version, see [Known-Issues.md](Known-Issues.md).
+This is the short operational list. For a quick player-facing version, see [Known Issues](Known-Issues).
 
 - The modloader is a work in progress. The long-term goal is mostly stackable provider mods, while explicit integration packs remain the place for hardcoded ordering or special-case logic.
 - The mod directory list is fixed at launch from hardcoded defaults or `--moddir`; there is no runtime mod browser or hot-reloadable mod pool.

@@ -71,7 +71,7 @@ Menus update these values during normal play. Hand-editing is mostly useful for 
 
 Team Missions uses extended profile settings for each local player. A profile can remember its name, selected operative model, handicap, lives display preference, and mission timer display preference. Those same profile-backed settings can also apply when the player returns to Combat Simulator or solo-facing menus that expose the same options.
 
-See [Team-Missions.md](Team-Missions.md).
+See [Team Missions](Team-Missions).
 
 ## Troubleshooting
 

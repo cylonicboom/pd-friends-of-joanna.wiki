@@ -117,7 +117,7 @@ reasonable thing to put in a release script.
 
 ## See also
 
-- [Modloader Workflow](Modloader-Workflow.md) — what a mod folder is and how one
+- [Modloader Workflow](Modloader-Workflow) — what a mod folder is and how one
   gets loaded.
-- [Modconfig Extensions](Modconfig-Extensions.md) — the declarations the tool
+- [Modconfig Extensions](Modconfig-Extensions) — the declarations the tool
   reads head, body and stage claims out of.
