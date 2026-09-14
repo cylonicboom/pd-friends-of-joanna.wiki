@@ -6,7 +6,16 @@ inspection, and container tooling.
 
 ## Activation
 
-From the monorepo workspace today:
+From a direct `pd-fojo` checkout:
+
+```sh
+source ./activate.sh
+```
+
+That puts `tools/bin` and `tools/pdtools/bin` on `PATH`, sets `PD` to the
+current checkout, and sets `PDTOOLS` to `tools/pdtools`.
+
+From the monorepo workspace:
 
 ```sh
 source ./activate.sh
