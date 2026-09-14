@@ -14,6 +14,8 @@ This wiki contains user and mod-author documentation for Perfect Dark / Friends 
   gets loaded, and what actually collides between two of them
 - [Modconfig Extensions](Modconfig-Extensions.md) — the declaration format
 - [Modloader Tool Usage](Modloader-Tool-Usage.md)
+- [Tooling Reference](Tooling-Reference.md) — all Fojo build, modloader,
+  inspection, container, and decomp helper tools
 - [Checking a Set of Mods](Modset-Check.md) — for whoever assembles a release
 - [AI Lists](AI-Lists.md)
 

@@ -4,6 +4,9 @@ These tools are for Friends of Joanna mod authors and release maintainers. Playe
 
 The tools build on the upstream `port`/`master` workflow by producing runtime artifacts for the PC-port modloader.
 
+For the full tool inventory, including build, ROM, container, binary-inspection,
+and decomp helper commands, see [Tooling Reference](Tooling-Reference.md).
+
 ## Activate The Workspace
 
 From the workspace root:
@@ -18,13 +21,13 @@ Confirm the tools are active:
 which pdt
 ```
 
-It should point into `docker-caroll/bin`.
+It should point into `pd-fojo/tools/bin`.
 
 ## Tool Map
 
 These live in two places. `mkfiletable` and `modsetcheck` are C, built with
-plain `make` from `pd-fojo/tools/<name>/`; everything else is `pdt`, in
-`docker-caroll/bin`.
+plain `make` from `pd-fojo/tools/<name>/`; the migrated Python and shell tools
+are in `pd-fojo/tools/bin`.
 
 | Tool | Purpose |
 |---|---|
@@ -52,7 +55,7 @@ cd pd-fojo/tools/mkfiletable && make
 ./mkfiletable mod_fojo \
     --workspace <path>/data/mods/mod_fojo \
     --output   <path>/data/mods/mod_fojo \
-    --vanilla  docker-caroll/share/pd-<romid>/files.json \
+    --vanilla  pd-fojo/tools/share/pd-<romid>/files.json \
     --rom-dir  <path>/data
 ```
 

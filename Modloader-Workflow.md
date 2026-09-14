@@ -106,7 +106,7 @@ mod_foo_texmap.json          # persistent source texture map
 
 ```sh
 mkfiletable mod_foo --workspace <mod-dir> --output <mod-dir> \
-    --vanilla docker-caroll/share/pd-<romid>/files.json --rom-dir <where your ROMs are>
+	--vanilla pd-fojo/tools/share/pd-<romid>/files.json --rom-dir <where your ROMs are>
 ```
 
 `pdt build-mod-filetable` does the same job in Python and is being retired; two
