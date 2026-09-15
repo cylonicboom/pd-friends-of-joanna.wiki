@@ -62,6 +62,42 @@ reordering only chooses which mod loses.
 Nothing enforces the ceiling at build time. The engine logs an error when a mod
 maps past 4095; this tool is how you find out before you ship.
 
+### Where the shipped 0.4.0 set stands
+
+Run against the three mods Friends of Joanna ships, in mount order, this is what
+the tool says today:
+
+```
+  mod_fojo                  3600..3619     20 slot(s)
+  mod_aio_characters        3620..3709     90 slot(s)
+  mod_gex_characters        3710..4232    523 slot(s)   PAST THE CEILING
+                             633 total demanded, 496 available
+```
+
+Two separate problems, and it is worth keeping them apart:
+
+**The set is over budget.** 633 demanded against 496 available. `mod_gex_characters`
+crosses the ceiling at slot 4095 and its last 137 textures cannot draw. This is
+not an ordering problem — reordering only chooses which mod loses.
+
+**The shipped `mod_gex_characters` fragment is itself malformed.** It carries 707
+texmap entries over only 523 distinct slots — 184 entries share 92 slots with
+another entry, and two local ids on one slot means one texture draws for both.
+`mkfiletable` refuses to *write* that, which is why the shipped table is one the
+canonical writer would not have produced.
+
+It does rebuild, though: `mkfiletable` builds it cleanly today and densifies
+those 707 entries down to 523, which removes the aliasing. All three shipped
+mods rebuild — the other two byte-identically, and gex deliberately differently
+because it is fixing that defect.
+
+Rebuilding does not fix the budget. 523 is still more than is left after the
+other two mods, so the ceiling error stays. The two problems are independent:
+one is a bad fragment, the other is not enough room.
+
+Both are expected to be addressed after 0.4.0. Until then, run this tool over
+any set before it ships.
+
 ### Names — the ones that are silently replaced
 
 Head and body names, stage claims and ROM source ids are all matched by string

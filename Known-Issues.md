@@ -2,6 +2,42 @@
 
 This is the short, practical list for players and mod authors. The deep technical details live in the project docs and runtime debugger output.
 
+## In 0.4.0: registering a character is a distribution-level job
+
+**A character is not something a mod can add on its own in this release.** A mod
+supplies the head model, the body, the textures and the `modconfig.txt` block —
+but the roster the game actually offers is compiled into the binary. Adding or
+changing a character means a rebuilt executable as well as rebuilt mod data.
+
+Three separate things have to line up, and only the first is mod data:
+
+- **The mod's filetable fragment and texmap.** Texture slots come from one
+  shared pool handed out in mount order, so which slots a character's textures
+  land on depends on what else is mounted beside it. Fragments have to be
+  rebuilt against the actual set when the distribution is assembled, not once by
+  whoever authored the character.
+- **The engine's roster.** The index constants, the index-to-config-name
+  mapping, the display names, and the bio table and its resolver are all
+  hand-written C. A character that is not in them does not appear, however
+  correct its mod data is.
+- **The name it registers under.** Head and body names are matched by string
+  with no record of which mod supplied them, so two mods registering the same
+  name silently replace one another rather than reporting a conflict.
+
+In practice, for this release:
+
+- If you change the mod set, reorder it, or add characters, rebuild every mod's
+  fragment for that set rather than shipping fragments built against a different
+  one — and expect to rebuild the binary too if the roster changed.
+- `modsetcheck` is how you find out whether a set fits before you ship it. See
+  [Checking a Set of Mods](Modset-Check).
+- The set Friends of Joanna ships is **already over budget** — it wants 633
+  texture slots and there are 496. The numbers are on the Modset-Check page.
+  Reordering does not help; it only changes which mod loses its textures.
+
+This is a limitation of 0.4.0 and is expected to be addressed in the release
+after it. Nothing an author or a player can configure works around it today.
+
 ## Current Caveats
 
 - The modloader is still a work in progress. The goal is for provider-style mods — including new stages, heads, and similar additive content — to be mostly stackable.
