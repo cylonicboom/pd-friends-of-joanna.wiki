@@ -32,13 +32,13 @@ modversion "0.4.0"
 |---|---|
 | `modname` | Human-readable mod name. |
 | `modversion` | Human-readable mod version. |
-| `stage` | Override stage files, music, weather, memory, or load flags. |
+| `stage` | Override stage files, music, weather, memory, or load flags, and declare what the stage is. |
 | `texture` | Set texture surface and sound-surface metadata. |
 | `HeadsAndBodies` | Register or replace a head/body entry. |
 | `MpHeads` | Append a multiplayer head slot. |
 | `MpBodies` | Append a multiplayer body slot. |
-| `MpArena` | Append a multiplayer arena. |
-| `MpArenaGroup` | Register an arena group through the all-mod scan path. |
+| `MpArena` | Declare a multiplayer arena. Superseded by `kind mp`; see [Stage Kinds and Arenas](Stage-Kinds-And-Arenas). |
+| `MpArenaGroup` | **Retired and ignored.** Groups are derived from the arena list. |
 | `ModelStates` | Override a prop model file or scale. |
 | `ExplosionTypes` | Override a prop model's explosion type. |
 
@@ -75,6 +75,29 @@ Common keys include `setupfile`, `bgfile`, `tilesfile`, `padsfile`, `mpsetupfile
 
 Any named file must resolve through the mod's filetable.
 
+### Stage kind and arena name
+
+Two further keys say what the stage *is*, rather than what the block changes
+about it:
+
+```text
+stage 0x24 {
+    mpsetupfile "Ump_setupmp20Z"
+    kind mp
+    arenaname "Kakariko Village"
+}
+```
+
+`kind` takes `solo`, `mp`, `both` or `none`, and defaults to `none` when
+absent. `kind mp` lists the stage in the Combat Simulator. `kind solo` is
+recorded but nothing lists it yet. `arenaname` is a raw display string, 63
+characters maximum.
+
+**These keys require a build from merge `4a398d592` or later.** An older loader
+does not ignore them — it abandons the whole modconfig at the first one. Full
+treatment, including how to recognise that failure:
+[Stage Kinds and Arenas](Stage-Kinds-And-Arenas).
+
 ### Retired keys
 
 `use_mod_files` and `force_vanilla` are **retired and have no effect**. Both were per-stage overrides of an engine-wide switch that fojo never sets, so neither has changed what loads for some time. They are still parsed and ignored with a warning so older configs keep loading. **The release they are surviving for is 0.4.0.** After it ships they are removed outright, and a config that still names either will fail to parse — an unrecognised stage key aborts the whole file, not just that block. Update your configs now: deleting the line is the whole migration.
@@ -87,11 +110,19 @@ There is no replacement. A stage block that names no file already loads vanilla 
 MpArena {
     stagenum 0x26
     label "Villa"
-    group "Missions"
 }
 ```
 
-`label` and `literalname` provide custom display text. `group` places the arena into a group. `requirefeature` can hide an entry unless a feature is available.
+`label` and `literalname` provide custom display text; `name` takes a numeric
+lang id. `requirefeature` can hide an entry unless a feature is available, and
+is the only thing `MpArena` still does that `kind mp` does not.
+
+`group` is retired along with `MpArenaGroup`: it is still parsed and its value
+discarded. Arena groups are derived from the merged arena list instead.
+
+Prefer `kind mp` inside the stage block — an `MpArena` block repeats a stagenum
+the stage block already named, with nothing holding the two in step. See
+[Stage Kinds and Arenas](Stage-Kinds-And-Arenas).
 
 ## Model States
 
@@ -134,7 +165,7 @@ The number is part of the key token. Use `surfacetype3`, not `surfacetype 3`.
 | Head does not appear | `filenum` is missing from `filetable.dat`, or required source content is absent. |
 | Later blocks do not apply | A previous typo or malformed block stopped parsing. |
 | Stage falls back | A named setup, pads, tiles, or background file is not registered. |
-| Arena group is missing | The mod was not loaded through the all-mod scan path. |
+| Arena does not appear in Combat Simulator | The stage block has no `kind mp`, or the whole config was abandoned — check `pd.log` for `invalid key`. |
 | Texture surface metadata has no effect | The `texture` block used the wrong token shape. |
 
 Check `pd.log` for `modconfig` messages before guessing.

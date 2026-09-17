@@ -13,6 +13,8 @@ This wiki contains user and mod-author documentation for Perfect Dark / Friends 
 - [Modloader Workflow](Modloader-Workflow) — what a mod folder is, how one
   gets loaded, and what actually collides between two of them
 - [Modconfig Extensions](Modconfig-Extensions) — the declaration format
+- [Stage Kinds and Arenas](Stage-Kinds-And-Arenas) — `kind` and
+  `arenaname`, and what an older build does with them
 - [Modloader Tool Usage](Modloader-Tool-Usage)
 - [Tooling Reference](Tooling-Reference) — all Fojo build, modloader,
   inspection, container, and decomp helper tools
