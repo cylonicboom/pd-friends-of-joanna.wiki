@@ -53,6 +53,49 @@ The stage number itself must be greater than `0x01` and less than `0x5d`
 row. A stage number with no stage table row is refused at registration with
 `no stage table row; not registered`, because nothing could load it anyway.
 
+## Naming the stage instead of numbering it
+
+A `stage` block can say which stage it means by name:
+
+```text
+stage "STAGE_TEST_MP8" {
+  bgfile "bgdata/bg_mp8.seg"
+  kind mp
+  arenaname "Felicity"
+}
+```
+
+The name is the `STAGE_*` identifier from `src/include/constants.h` — the same
+spelling the shipped stage mods already print in their own ownership comment
+tables (`#   0x40  STAGE_TEST_MP8`). Quotes are optional and matching is
+case-insensitive, so `stage STAGE_TEST_MP8` and `stage stage_test_mp8` are the
+same declaration. The full list is `g_StageNames` in `src/game/stagetable.c`,
+one entry per `g_Stages` row.
+
+**The number still works and is not deprecated.** `stage 0x40 { … }` is the
+same declaration with the lookup already done by hand; nothing warns about it
+and no existing modconfig needs changing.
+
+Write the name anyway, for one reason: a number is a guess at an integer, and
+two mods that guess the same integer used to collapse into one claim decided by
+`--moddir` order with nothing said about it. Two mods that write the same *name*
+are asking for the same stage, which is a real conflict, and the log says so:
+
+```text
+modstage: mod_gex_stages and mod_fojo both declare stage STAGE_DEFECTION (0x30);
+2 claims, and the later one's fields win by parse order
+```
+
+A name with **no** `g_Stages` row is not a new stage yet. It logs
+`no stage is named '…'; skipping the block` and the rest of the modconfig is
+read normally. Appending a new stage needs a stage number that has a table row
+behind it, and there is no spare one — the 87 rows carry 87 distinct ids inside
+`0x01`–`0x5b`, `0x02`–`0x04` are the `MP_RANDOM` pseudo-stages, `0x5c`–`0x5e`
+are title/bootpak/credits, and `0x5f` up is past the end of `g_ModStageNums`.
+Allocating one means growing `g_Stages` first, and persisting the
+name → number map, because `g_MpSetup.stagenum` is saved in seven bits and a
+number that moves between runs loads a different level out of a saved setup.
+
 ## `arenaname`
 
 A quoted string, copied into a fixed 64-byte buffer, so **63 characters
