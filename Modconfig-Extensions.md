@@ -71,7 +71,7 @@ stage 0x26 {
 }
 ```
 
-Common keys include `setupfile`, `bgfile`, `tilesfile`, `padsfile`, `mpsetupfile`, `music`, `weather`, `alarm`, `extragunmem`, and `allocation`.
+Common keys include `setupfile`, `bgfile`, `tilesfile`, `padsfile`, `mpsetupfile`, `music`, `weather`, `alarm`, `extragunmem`, `allocation`, `langbank` and `env`.
 
 Any named file must resolve through the mod's filetable.
 
@@ -97,6 +97,62 @@ characters maximum.
 does not ignore them — it abandons the whole modconfig at the first one. Full
 treatment, including how to recognise that failure:
 [Stage Kinds and Arenas](Stage-Kinds-And-Arenas).
+
+### The row-keyed keys: `langbank`, `env`, and `allocation` / `music` on any row
+
+The engine keeps some per-level tuning in tables keyed by stage row — the sky
+and fog (`env.c`), which text bank loads (`lang.c`), the memory budget
+(`pdmain.c`) and the music tracks. A level the loader placed on a free
+`STAGE_EXTRA` row inherits whatever those tables hold for that row, which is
+some *other* level's sky and text. These keys let the level carry its own:
+
+```text
+stage "gex_arec" {
+    bgfile "bgdata/bg_arec_gex.seg"
+    tilesfile "bgdata/bg_arec_tiles_gexZ"
+    padsfile "bgdata/bg_arec_pads_gexZ"
+    mpsetupfile "Ump_setuparec_gexZ"
+    kind mp
+    arenaname "Frigate"
+    langbank AREC
+    allocation "-ml0 -me0 -mgfx200 -mvtx200 -ma400"
+    env {
+        fog 996 1000
+        near 10
+        far 5000
+        distfade 0 0 0
+        sky 0x280000
+        suns none
+        clouds 1 10000 0 0xdc0014
+        water 0 -1000 0 0x000000
+        cloudsheight 0
+    }
+}
+```
+
+`langbank` names an existing text bank by its `LANGBANK_` suffix — the L-file
+base name: `AREC`, `REF`, `MP13`, `AZT`. Only existing banks; there are 69 and
+text ids bake the bank index in, so a new bank is an engine change.
+
+`env` is one row of the environment tables. `fog MIN MAX` present makes it a
+fog row; absent, a no-fog row (which may then set `transparency 0|1`). The
+rest: `near`, `far`, `distfade OPA XLU REF`, `sky 0xRRGGBB`, `suns` naming one
+of the engine's sun arrays (`none default area51 villa ci skedar crashsite
+airbase`), `clouds ENABLED SCALE TYPE 0xRRGGBB`, `water ENABLED SCALE TYPE
+0xRRGGBB`, `cloudsheight N`. Every key is optional; an absent key takes the
+value of the engine's default row (black sky, no clouds, no water).
+
+`allocation` and `music` existed before but were refused on any row without a
+table entry — every `STAGE_EXTRA` row, so every placed level. They now work on
+any row. A `music` key the block omits keeps the table row's value, or `-1`
+where there is none. A level on a row with no allocation entry and no key gets
+the MP string (`-ma400`), or the solo string (`-ma700`) when its `kind` is
+`solo` or `both`.
+
+The shipped packs carry these keys with the values GoldenEye:X, Kakariko and
+Goldfinger 64 authored for their rows in the AIO build; `stage-row-params.json`
+at the repo root is where those values were read from, and
+`tools/lift-stage-params.py` is what wrote them.
 
 ### Retired keys
 
