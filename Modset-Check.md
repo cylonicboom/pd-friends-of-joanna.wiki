@@ -5,12 +5,20 @@ are about to ship, in the order they will mount, and tells you what they do to
 each other.
 
 ```sh
-( cd pd-fojo/tools/modsetcheck && make )
+# the roster that ships, in the order fs.c mounts it
+tools/checkmods
 
+# or by hand
+( cd pd-fojo/tools/modsetcheck && make )
 MODS=pd-fojo-basedir/data/mods
 pd-fojo/tools/modsetcheck/modsetcheck \
     $MODS/mod_fojo $MODS/mod_gex_characters $MODS/mod_aio_characters
 ```
+
+`tools/checkmods` reads the mount order out of `port/src/fs.c` rather than
+restating it, and passes any further arguments through — so
+`tools/checkmods --ini pd-fojo-basedir/pd.ini --list-stages` is the whole-set
+stage check against what your last boot actually allocated.
 
 It exits 0 when the set is clean, 1 when it found something, and 2 when you gave
 it something it could not read. It reads each folder's built `filetable.dat` and
@@ -38,9 +46,11 @@ behalf.
 
 ### Texture slots — the shared budget
 
-Mods draw their texture slots from one pool, and the pool is small. Slots run
-from 3600 to 4095 inclusive — **496 of them** — because a texture id inside a
-display list is 12 bits and 0xfff is the last one that can be named.
+Mods draw their texture slots from one pool. Slots run from 4096 to 32767
+inclusive — **28672 of them** — because a texture slot inside a display-list
+command is 15 bits wide, and 4096 is one past anything a mod could have authored
+itself. (The pool was 3600..4095, 496 slots, until the slot field was widened;
+the figures under *0.4.0* below are from then.)
 
 Each mod is given a base, its slots map to base + its own slot index, and the
 base for the next mod moves past the highest slot this one used. The tool walks
@@ -117,6 +127,68 @@ for a different file. The bounds check passes, the sizes look plausible, and you
 get wrong bytes with nothing in the log. Keep source ids short and distinctive.
 There are also only eight source slots, shared across every loaded mod.
 
+### Stages — the second budget
+
+A `stage` block can say three things, and the tool tells them apart the way the
+loader does:
+
+| spelling | what it means |
+|---|---|
+| `stage 0x26 { … }` | *put me on row 0x26* — the modconfig chose the row |
+| `stage "STAGE_28" { … }` | the same, by the row's name |
+| `stage "gex_arec" { … }` | *this is a stage, find it a row* — the loader picks a free `STAGE_EXTRA` row and records `gex_arec=<row>` under `[MpStageSlots]` in `pd.ini`, so the same name gets the same row on every later boot |
+
+The first two are positional. Only the third is orthogonal — two mods can each
+carry their own and neither needs to know the other exists. The summary line
+says how the set splits:
+
+```
+stages: 78 declared - 23 by number, 33 by row name, 22 by the mod's own name
+        58 STAGE_EXTRA rows exist; 15 are claimed outright and 22 names need one, leaving 21
+```
+
+That second line is the budget. Only `STAGE_EXTRA` rows are ever handed out —
+every other row is a level the base game ships, and giving one away would
+replace it silently — and the whole space is capped at 128 by the seven bits
+the MP setup save stores a stagenum in. When more names need rows than are
+free, the tool says which ones the loader will refuse.
+
+What it reports:
+
+- **a row with two occupants**, whichever spelling reached it — `stage 0x40`
+  in one mod and `stage "STAGE_TEST_MP8"` in another are the same row. One
+  `g_Stages` entry, two writers, and the later parse wins each field.
+- **the same own-name in two mods** — one `[MpStageSlots]` reservation shared
+  by both, which is the head/body name collision again.
+- **a file the block names that resolves nowhere** (the loader drops the
+  block), or that resolves in *another* mod (legal, and noted, as the loader
+  notes it).
+- **a stub background** — a `bgfile` under 2 KB. Three of these shipped once;
+  each is a fatal the moment a player enters the stage, and nothing before that
+  point complains.
+- **an omitted geometry key on a `STAGE_EXTRA` row.** Leaving out `tilesfile`
+  or `padsfile` does not mean "vanilla": the row keeps whatever it had, and on
+  an extra row that is some other level's file. The finding names the file
+  that would be inherited so you can judge whether that was the intent. It was
+  once a black void you fell straight out of. Name the vanilla file explicitly
+  when the stock one is what you mean.
+- **the same level declared twice** in one mod — two blocks with the same
+  `bgfile` *and* the same `padsfile`. Same geometry under different pads is a
+  different arena and is not reported.
+
+With `--ini pd.ini` it also reads `[MpStageSlots]` and reports reservations
+nothing in the set declares any more (the row stays held across boots — whether
+to release it is a policy question the tool does not answer), a reservation
+sitting on a row some block now claims outright (the loader honours the
+reservation first, so both write the row), and anything past the save field.
+
+`--stage-table FILE` writes the whole picture as JSON — every stage block, the
+row it lands on (from the modconfig, or from `[MpStageSlots]` when `--ini` is
+given), its kind and arena name, and where each of its five files comes from.
+`pd-fojo-basedir/data/mpStagesTable.json` is that file for the shipped roster:
+the stage twin of `mpHeadsAndBodiesTable.json`, generated from the packs rather
+than typed. Regenerate it and diff to see what a pack change did to the set.
+
 ### Fragment health
 
 Per mod, it also reports texture maps with duplicate slots (two local ids
@@ -144,7 +216,8 @@ Findings are `ERROR`, `WARNING` or `note`.
 - **ERROR** — a player will see this. Textures that do not draw, a character
   replaced by another mod's, a stage that is not the one you packaged.
 - **WARNING** — worth understanding before shipping. Reserved-and-unused slots,
-  an over-long source id, a mod folder with no `modconfig.txt`.
+  an over-long source id, a mod folder with no `modconfig.txt`, a stage row
+  held in `pd.ini` by a level that no longer exists.
 - **note** — informational. Two mods sharing one source id *and the same ROM
   file* is the normal case and is reported this way.
 
