@@ -1,7 +1,7 @@
 # Stage Kinds and Arenas
 
-Two keys inside a modconfig `stage` block say what a stage *is*, as opposed to
-what the block changes about one:
+Three keys inside a modconfig `stage` block say what a stage *is*, as opposed
+to what the block changes about one:
 
 ```text
 stage 0x24 {
@@ -13,7 +13,9 @@ stage 0x24 {
 ```
 
 `kind mp` puts the stage in the Combat Simulator list. `arenaname` is the text
-the list draws for it. Everything below is read out of
+the list draws for it. `gfxscale` says what world-to-graphics scale the level
+was authored for, which matters when a mod puts a level on a row that is not
+its own. Everything below is read out of
 `port/src/mod.c`, `port/include/mod.h` and `src/game/mplayer/setup.c` as they
 stand after `wt/stagereg` (merge `4a398d592`).
 
@@ -113,6 +115,110 @@ display string at all. `struct solostage` carries three lang ids and no
 If you declare `kind mp` and give no `arenaname`, the appended row has a NULL
 `customname` and a lang id of 0, and the menu falls through to `langGet(0)`.
 What that draws is not something this page measured. Name your arenas.
+
+## `gfxscale`
+
+| | |
+|---|---|
+| Accepted values | a float in `0.01` .. `4.0` |
+| Default when absent | the stage row's own value — `1` on 83 of the 87 rows |
+| Quoting | none; write the number bare |
+| Invalid value | logs `modconfig: stage 0x..: invalid gfxscale value: <value>` and **abandons the entire modconfig**, the same as a bad `kind` |
+
+This sets `g_Stages[].unk18` for the row, which `src/game/bg.c:1771` copies
+into every player's `scale_bg2gfx` when the stage loads.
+
+### What it actually is
+
+It is a **unit conversion for rendering**, not a size. `mtx00016748` turns it
+into `var8005ef10[0] = 65536 * scale`, the s15.16 factor `mtxF2L` applies when
+a float matrix is converted for the RSP — so it scales the whole world pass:
+room geometry, props and characters. `playerAllocateMatrices`
+(`src/game/player.c:6008`) scales the camera position by the same number, so
+the level's own proportions do not change at all. A level drawn at `0.5` is the
+same level, in the same place, the same size to play.
+
+Nothing in the simulation moves with it. Collision, pads, AI, weapon ranges and
+movement speed are all world units and are untouched.
+
+What *does* change is everything measured against a fixed scale:
+
+- **The first-person weapon and hands.** `src/game/bondgun.c:11710`–`11846`
+  brackets the gun draw with `mtx00016760` / `mtx00016784`, which force the
+  factor to 1 and restore it after. The gun is therefore drawn at world scale
+  whatever the stage says, so the stage's value sets the world's apparent size
+  *against the gun*. This is what a wrong value looks like on screen.
+- **Draw distance and fog.** `src/game/bg.c:6059` divides the portal-culling
+  far plane by it and `src/game/env.c:231`–`232` divides the fog z-range by it,
+  both to turn a fixed graphics-space distance back into world units. Double
+  the value and both reach half as far in world terms.
+- **Fixed-point headroom.** `mtxF2L` computes `(s32)(coord * 65536 * scale)`,
+  so a coordinate is representable only up to `±32768 / scale`.
+
+### Why the key exists
+
+Measured across all 87 rows of `g_Stages`, `unk18` is `1` on 83 and `0.5` on
+four:
+
+| row | stage | bg |
+|---|---|---|
+| `0x08` | `STAGE_CRASHSITE` | `bg_azt` |
+| `0x13` | `STAGE_AIRBASE` | `bg_cave` |
+| `0x18` | `STAGE_VILLA` | `bg_eld` |
+| `0x3c` | `STAGE_TEST_MP20` | `bg_mp20` |
+
+Every `STAGE_EXTRA*` row carries `1`. Why those four and not others has not
+been measured here; the fixed-point relation above says `0.5` doubles the
+representable coordinate range, which is the obvious reason for a large level
+to want it, but that is reasoning and not a measurement of the four levels'
+extents.
+
+The value belongs to the **row**, not to the level. A mod that moves one of
+those levels onto a free `STAGE_EXTRA*` row silently picks up `1`, and the
+world then draws at twice the graphics extent it was authored for: the gun
+reads half-size, and the far plane and the fog band halve. `gfxscale` is how
+such a block states the scale its level was built for instead of inheriting the
+row's.
+
+```text
+stage "STAGE_EXTRA1" {
+  bgfile "bgdata/bg_azt_aio.seg"
+  tilesfile "bg_azt_tilesZ"
+  padsfile "bgdata/bg_azt_pads_aioZ"
+  mpsetupfile "Ump_setupazt_aioZ"
+  gfxscale 0.5
+  kind mp
+  arenaname "crash_site_aio"
+}
+```
+
+If you are placing a level on a row that is not its own, look up the row the
+level's `bg` file belongs to and copy that row's value. If the level is new
+geometry with no home row, leave the key out.
+
+### Why not `scale`
+
+Because it does not scale the level. `scale` would read as "make this map
+bigger or smaller", and that is the one thing it does not do — the camera moves
+with the world. The `gfx` half is the load-bearing word: this is a rendering
+unit and the simulation does not see it. `struct stagetableentry` also has two
+more per-stage floats in the same region, `unk14` and `unk1c`, either of which
+could equally have been called a scale.
+
+### Bounds
+
+The write is **absolute, not accumulated** — a modconfig is parsed several
+times per boot and `g_Stages` is mutated in place with no vanilla snapshot and
+no restore, so setting the same value twice has to mean the same thing.
+
+`0` is refused because three sites divide by this value (`bg.c:6059`,
+`env.c:231`–`232`). Those are float divisions, so `0` does not trap; it gives
+`inf`/`NaN` for the far plane and the fog band, and `0` in `var8005ef10[0]`
+also collapses every converted matrix to zeros. A negative value mirrors the
+world and inverts the far-plane test. The `4.0` ceiling comes from the fixed
+point: it leaves `±8192` world units of coordinate range, and going higher
+trades away exactly the headroom the `0.5` rows exist to buy. The `0.01` floor
+is 50x below the smallest value any vanilla row carries.
 
 ## What `kind mp` Actually Does
 
