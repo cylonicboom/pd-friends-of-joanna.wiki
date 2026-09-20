@@ -137,6 +137,107 @@ ModelStates {
 
 Use `ModelStates` when a model ID should use a different model file or scale.
 
+### Why a stage mod usually needs one
+
+`g_ModelStates` maps a model number to a model file and a scale. `objInitWithModelDef`
+gives every prop `g_ModelStates[modelnum].scale * (1/4096)` as its `model->scale`
+(`src/game/propobj.c:2129`), and that is the only scale the renderer has for it.
+
+Replacing a prop model file does **not** replace that row. A mod whose filetable says
+`Pbarrel_gexZ` *replaces* `PbarrelZ` still gets the scale vanilla chose for the vanilla
+barrel, so a replacement authored at a different size renders at the wrong size. The
+only self-correcting case is a prop whose setup entry carries `OBJFLAG_*TOPADBOUNDS`:
+there `setup.c:494-580` divides by `obj->model->scale` and multiplies it back, and the
+term cancels. Doors are **not** a self-correcting case — `doorInit` multiplies the
+door's matrix by `g_ModelStates[n].scale / 4096` (`src/game/propobj.c:19670`) and
+`setupCreateDoor` then sets `model->scale = model->scale * max(pad/bbox)`
+(`src/game/setup.c:1176`), with no cancelling term.
+
+`ModelStates` is how a mod fixes that without a second table in C.
+
+### Syntax, exactly as the parser reads it
+
+`modConfigParseModelStates` is at `port/src/mod.c:1175`.
+
+| Element | Rule |
+|---|---|
+| Model ID | A bare number read with `strtol(token, NULL, 0)`. `0x0042` and `66` both work; a `FILE_*` or model constant name does **not**. |
+| Nesting | One `{ ... }` per model ID. The block itself is `ModelStates { ... }` at top level. |
+| `File` | Value goes through `modConfigParseFileValue`, so it is a quoted name that must exist in this mod's filetable. |
+| `Scale` | Matched with `strcasecmp`, so `scale` works too. A trailing colon (`Scale:`) is stripped. |
+| Value | A bare float read with `strtof`. Must be `> 0`. |
+| Separators | `{`, `}`, `[`, `]`, `(`, `)`, `,`, `'` and `=` are their own tokens (`port/src/utils.c:12`) — never put a comma in the block. |
+| Comments | `#`, `;` and `//` run to end of line, anywhere inside the block. |
+| Unknown keys | Warned once and skipped; they do not fail the block. |
+
+### `Scale` is truncated, not rounded
+
+The field is a `u16` of 4096ths, and the parser stores:
+
+```c
+u16 fixedScale = (u16)(scale * 4096.0f);
+```
+
+That is a truncation toward zero. Near misses are silent — nothing logs a warning for
+landing one step low, and the prop is simply the wrong size. Reference points:
+
+| Literal | `* 4096.0f` | Stored |
+|---|---|---|
+| `0.09985` | 408.9856 | 408 = `0x0198` |
+| `0.099853515625` | 409.0 | 409 = `0x0199` |
+| `0.1` | 409.6001 | 409 = `0x0199` |
+| `1.0` | 4096.0 | 4096 = `0x1000` (vanilla default) |
+
+To hit an exact stored value *n*, write `n / 4096` in full. Those are dyadic rationals
+with at most 16 significant bits, so `strtof` returns them exactly, multiplying by
+`4096.0f` is an exact power-of-two scaling, and the cast has nothing to round away.
+`0.099853515625` is `409/4096`; `1.25` is `5120/4096`. Anything rounder than that is
+a guess that happens to fall on the right side of a truncation.
+
+### When the block is applied
+
+- **Skipped entirely while `g_MainIsBooting`** (`port/src/mod.c:3016`). The boot-time
+  `modConfigLoad` passes in `pdmain` do nothing with it.
+- **`modCacheAllConfigs`** (`port/src/mod.c:2789`) is the pass that takes. `mainProc`
+  calls it after `mainInit` has cleared the flag (`port/src/pdmain.c:344`, `:350`). It
+  copies vanilla into `g_ModelStates_PerMod[i]`, parses mod *i*'s config, and caches
+  the result.
+- **`modSwitch`** memcpys `g_ModelStates_PerMod[g_ModNum]` over `g_ModelStates`
+  (`port/src/mod.c:3516`). Scales are therefore per-mod and live.
+
+Re-parsing is safe. `Scale` assigns an absolute value rather than accumulating, and
+`modConfigLoad` memcpys `g_ModelStatesOriginal` back over `g_ModelStates` before every
+parse (`port/src/mod.c:2906`).
+
+### A bad value abandons the rest of the file
+
+`modConfigParseModelStates` returns `NULL` on a bad model ID, a missing brace, or a
+scale `<= 0`. `modConfigLoad` then sets `success = false` and **breaks out of its
+parse loop** (`port/src/mod.c:3015-3025`). There is no rollback: what was applied
+before the failure stays applied, and every later declaration in that file — stage
+blocks included — is abandoned. Put a `ModelStates` block near the end of the file
+so a typo in it cannot cost the mod its stage declarations.
+
+### What it logs
+
+Grep `pd.log` for these:
+
+```text
+modconfig: Parsing ModelStates block for mod <n>
+  Parsing model ID: <token> -> 0x<id>
+modconfig: ModelStates: parsed <n> model overrides
+objInit: model 0x<id> scale from g_ModelStates: 0x<scale> (<f>), def scale: <f>, effective: <f>
+```
+
+The last one is per prop instance at stage load (`src/game/propobj.c:2132`) and is the
+one that says whether a declared scale actually reached a prop.
+
+### Worked example
+
+`data/mods/mod_gex_stages/modconfig.txt` carries the first shipped `ModelStates` block:
+19 models moved from `0x1000` to `0x0199`, ported from the `g_GexModelStates` table in
+jonaeru's GoldenEye X build. Its header comment records the derivation.
+
 ## Explosion Types
 
 ```text
@@ -167,5 +268,7 @@ The number is part of the key token. Use `surfacetype3`, not `surfacetype 3`.
 | Stage falls back | A named setup, pads, tiles, or background file is not registered. |
 | Arena does not appear in Combat Simulator | The stage block has no `kind mp`, or the whole config was abandoned — check `pd.log` for `invalid key`. |
 | Texture surface metadata has no effect | The `texture` block used the wrong token shape. |
+| Prop is one step off the size you asked for | `Scale` is truncated, not rounded. Write the value as *n*/4096 in full. |
+| Replaced prop model renders at the wrong size | No `ModelStates` block — the mod inherited the vanilla row's scale. |
 
 Check `pd.log` for `modconfig` messages before guessing.
