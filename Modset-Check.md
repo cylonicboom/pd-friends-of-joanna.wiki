@@ -182,6 +182,16 @@ to release it is a policy question the tool does not answer), a reservation
 sitting on a row some block now claims outright (the loader honours the
 reservation first, so both write the row), and anything past the save field.
 
+`[MpStageSlots]` holds one kind of key: a level's own name and the
+`STAGE_EXTRA` row the loader allocated it. That row lives nowhere else — a
+saved MP setup stores the row number, not the name — which is what makes the
+section worth keeping. Everything else about the level is in its modconfig.
+Older builds also wrote explicit claims into it under the spec as written
+(`STAGE_28=40`, `0x10=16`); those said nothing the modconfig did not, and
+outlived the blocks that made them. The loader now drops any key spelled as a
+number or a row constant when it reads the section and the next save prunes
+it; the tool notes each one it finds.
+
 `--stage-table FILE` writes the whole picture as JSON — every stage block, the
 row it lands on (from the modconfig, or from `[MpStageSlots]` when `--ini` is
 given), its kind and arena name, and where each of its five files comes from.
