@@ -76,7 +76,6 @@ the task.
 |---|---|---|
 | `mkfiletable` | `pd-fojo/tools/mkfiletable/` | Canonical C writer for per-mod PDFT `filetable.dat` fragments. |
 | `modsetcheck` | `pd-fojo/tools/modsetcheck/` | Validate a set of mod folders before packaging or release. |
-| `merge-heads` | `pd-fojo/tools/bin/merge-heads` | Build `mpHeadsAndBodiesTable.dat` from vanilla and mod config data. |
 | `mk-moddir` | `pd-fojo/tools/bin/mk-moddir` | Helper for creating or shaping mod directory layouts. |
 | `pd-modfile` | `pd-fojo/tools/bin/pd-modfile` | Work with Fojo mod file metadata. |
 | `mk-textureconfig` | `pd-fojo/tools/bin/mk-textureconfig` | Generate texture configuration data for mod assets. |

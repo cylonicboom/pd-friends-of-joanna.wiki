@@ -38,7 +38,6 @@ are in `pd-fojo/tools/bin`.
 | `pdt gendat` | Convert filetable JSON directly to binary `.dat`. |
 | `pdt genjson` | Generate starter filetable JSON from a ROM. |
 | `pdt snapshot-vanilla-names` | Refresh the cached vanilla filename map. |
-| `merge-heads` | Build `mpHeadsAndBodiesTable.dat`. |
 | `pdt png2tex` | Convert PNG to Perfect Dark texture `.bin`. |
 | `pdt tex2png` | Convert texture `.bin` to PNG. |
 | `pdt rom` | Inspect a PD-format ROM. |
@@ -89,10 +88,6 @@ pdt merge-filetables . \
 ```
 
 This writes merged `filetable.json` and `filetable.dat` files. Keep `--mod-order` stable so IDs and release behavior stay predictable.
-
-## Rebuild Heads and Bodies
-
-Run `merge-heads` after changing `HeadsAndBodies`, `MpHeads`, or `MpBodies`. This produces `mpHeadsAndBodiesTable.dat`, which is separate from `filetable.dat`.
 
 ## Convert Textures
 

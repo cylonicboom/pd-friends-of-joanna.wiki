@@ -195,9 +195,8 @@ it; the tool notes each one it finds.
 `--stage-table FILE` writes the whole picture as JSON — every stage block, the
 row it lands on (from the modconfig, or from `[MpStageSlots]` when `--ini` is
 given), its kind and arena name, and where each of its five files comes from.
-`pd-fojo-basedir/data/mpStagesTable.json` is that file for the shipped roster:
-the stage twin of `mpHeadsAndBodiesTable.json`, generated from the packs rather
-than typed. Regenerate it and diff to see what a pack change did to the set.
+`pd-fojo-basedir/data/mpStagesTable.json` is that file for the shipped roster,
+generated from the packs rather than typed. Regenerate it and diff to see what a pack change did to the set.
 
 ### Fragment health
 

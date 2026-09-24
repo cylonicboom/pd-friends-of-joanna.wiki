@@ -61,7 +61,7 @@ Important behavior:
 - `bodyname` is a numeric language ID, not a quoted string.
 - An unresolved `filenum` inside `HeadsAndBodies` skips that one block; unresolved stage or model files are harder failures.
 
-After changing selectable heads or bodies, rebuild `mpHeadsAndBodiesTable.dat` for the release.
+There is no table to rebuild after changing heads or bodies. The engine reads `HeadsAndBodies` from every mounted modconfig at boot and allocates the Combat Simulator slots itself, persisting them in `pd.ini` under `[MpHeadSlots]` and `[MpBodySlots]`.
 
 ## Stage Overrides
 
