@@ -67,6 +67,25 @@ Fallback sections such as `MpPlayer.Player1` can be used before a profile has a 
 
 Menus update these values during normal play. Hand-editing is mostly useful for release defaults, testing, or recovery. The important user-facing idea is that a player profile carries its preferences with it instead of forcing the player to rebuild the same setup in every mode.
 
+## Saved Combat Simulator Setups
+
+A saved setup (`mpsetups.bin`) records its level and each simulant's head and body as small numbers. For anything a mod added, those numbers are allocations the loader hands out at boot and they can differ from one install to the next, so every setup also carries a guid and `pd.ini` keeps a section for it with the same things by name:
+
+```ini
+[MpSetup.1d6a9f03]
+stage=gex_arec
+bot0head=head_mikado
+bot0body=
+bot1head=
+...
+```
+
+`stage` is the level's own name from its `stage "..."` block; `botNhead` / `botNbody` are head and body `name`s from `HeadsAndBodies`. An empty value means the setup uses a base-game level or face, and the saved number is used as-is.
+
+When a setup loads, a name wins over the number whenever a mounted mod declares it. A name that no mounted mod declares means the mod is not installed, and the setup falls back to the default arena or default face rather than loading whatever happens to hold that number now; the log names the setup and the missing name.
+
+Setups saved before this existed get a guid the first time the file is read, and their names are filled in the first time each setup is loaded. `--mpsetup-probe` loads the file after the mods are mounted, applies every setup, prints what each resolved to, and exits without touching `pd.ini`.
+
 ## Team Missions Interaction
 
 Team Missions uses extended profile settings for each local player. A profile can remember its name, selected operative model, handicap, lives display preference, and mission timer display preference. Those same profile-backed settings can also apply when the player returns to Combat Simulator or solo-facing menus that expose the same options.
