@@ -86,6 +86,26 @@ When a setup loads, a name wins over the number whenever a mounted mod declares 
 
 Setups saved before this existed get a guid the first time the file is read, and their names are filled in the first time each setup is loaded. `--mpsetup-probe` loads the file after the mods are mounted, applies every setup, prints what each resolved to, and exits without touching `pd.ini`.
 
+## Mod Mission Progress
+
+The game file has room for exactly the 21 campaign missions the base game ships, so a mission a mod adds keeps its best times and coop pips in `pd.ini`, per reality:
+
+```ini
+[Solo.1aba-10.mod_example.5e]
+t0=0
+c0=0
+t1=123
+c1=0
+t2=0
+c2=1
+```
+
+The section is the reality's save identity, the mod's directory name and the stage number; `tN` is the best time in seconds per difficulty (0 = not done) and `cN` whether coop has been completed. It is bound when that reality is selected, for every stage block that says `kind solo` or `kind both`. A section for a reality or a mod that is not loaded is written back untouched.
+
+## Keys Nothing Owns Yet
+
+Any key in `pd.ini` that no running code has claimed keeps its value across a save. That is what lets a profile, a saved setup or a mod mission that is absent this session come back intact - and it means a stale key never goes away on its own; the code that owns it drops it deliberately (the slot tables do this for claim spellings).
+
 ## Team Missions Interaction
 
 Team Missions uses extended profile settings for each local player. A profile can remember its name, selected operative model, handicap, lives display preference, and mission timer display preference. Those same profile-backed settings can also apply when the player returns to Combat Simulator or solo-facing menus that expose the same options.
