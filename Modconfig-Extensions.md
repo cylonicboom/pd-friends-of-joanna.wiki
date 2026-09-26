@@ -89,9 +89,17 @@ stage 0x24 {
 ```
 
 `kind` takes `solo`, `mp`, `both` or `none`, and defaults to `none` when
-absent. `kind mp` lists the stage in the Combat Simulator. `kind solo` is
-recorded but nothing lists it yet. `arenaname` is a raw display string, 63
-characters maximum.
+absent. `kind mp` lists the stage in the Combat Simulator. `kind solo` lists it
+under Mod Missions in the campaign list, with its best times and coop pips kept
+in `pd.ini` (see [Extended INI System](Extended-INI-System)). `kind both` does
+both. `arenaname` is the display string for either list, 63 characters maximum.
+
+A kind promises a setup to run with: `kind solo` or `both` needs `setupfile`,
+`kind mp` or `both` needs `mpsetupfile`. On a level of the mod's own (a named
+stage, or a claimed `STAGE_EXTRA` row) a missing one is logged and that kind
+is dropped rather than listing a level that would run the row's placeholder
+setup; a block that replaces a shipped level may still lean on that level's
+own setups.
 
 **These keys require a build from merge `4a398d592` or later.** An older loader
 does not ignore them — it abandons the whole modconfig at the first one. Full

@@ -43,6 +43,13 @@ something about a stage that is already wherever it already is".
 `solo` and `mp` are bits, and `both` is their union, so a consumer asks "is
 this MP-capable" with one mask test.
 
+Each listing kind needs its setup: `solo`/`both` need `setupfile`, `mp`/`both`
+need `mpsetupfile`. On a placeholder row (the mod's own named level, or a
+claimed `STAGE_EXTRA`) a kind whose setup is missing is dropped with a
+`modconfig: stage 0x..: kind .. but no setupfile; not listing it as a mission`
+warning, so nothing lists what it cannot run. A replacement of a shipped level
+keeps that level's setups and is not checked.
+
 Two things about repeats, both worth knowing before you debug one:
 
 - Within a block, the **last** `kind` line wins.
