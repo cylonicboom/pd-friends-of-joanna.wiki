@@ -123,6 +123,48 @@ holes or duplicate slots. If a fragment came from `pdt`, it may carry them.
 `pdt merge-filetables` builds the global overlay table, which is being retired and
 which nothing ships. It does not replace the per-mod fragment workflow.
 
+### A ROM source that is a base ROM plus a patch
+
+A `romSources` entry may declare a **patch** against a base instead of a file on
+disk:
+
+```json
+"romSources": [
+	{ "id": "coop4", "base": "base", "patch": "patches/coop4.xdelta",
+	  "expectedSize": 33554432, "required": false, "fallbackBehavior": "skip" }
+]
+```
+
+`base` is the ROM the port booted from (`base`) or another source declared
+earlier in the same manifest; `patch` is a path inside the mod directory
+(`<mod>/<patch>` or `<mod>/files/<patch>`). `filename` and `patch` are exclusive.
+Entries source from it exactly as from any other ROM source (`byName`, `byId`).
+
+At runtime the engine mounts it as an **overlay** over the player's own copy of
+the base: the patch is decoded into a list of "these bytes are the base at
+offset X" and "these bytes are literal" runs, so no patched image is ever built,
+written out, or shipped. Memory held is about the patch's own size. A wrong base
+ROM is refused at boot by the patch's own window checksums.
+
+`mkfiletable` applies the same patch at build time, with the same decoder, so
+the offsets it writes are offsets into the image the player's ROM will produce.
+It therefore needs the base ROM (`--rom-dir` / `--base-rom`), and it writes the
+patched image's crc32 into the fragment (PDFT v5).
+
+**Authoring dependency.** The tree carries a decoder only. Making the patch is a
+dev-side step with the real `xdelta3`, and it **must** be plain VCDIFF:
+
+```sh
+xdelta3 -S none -e -s pd.ntsc-final.z64 pd.patched.z64 patches/coop4.xdelta
+```
+
+`-S none` is required — the engine refuses secondary compression (djw, fgk, lzma)
+by name rather than misreading it. `xdelta3` is never a player dependency; a
+release ships the `.xdelta` and the manifest, and the player supplies the base
+ROM. Keep the generator alongside the patch (the setup build that produced the
+patched ROM), so the delta can be rebuilt from source rather than living as a
+binary blob.
+
 Before packaging a release, run [modsetcheck](Modset-Check) over the mod
 folders as a set.
 
