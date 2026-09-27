@@ -161,9 +161,40 @@ xdelta3 -S none -e -s pd.ntsc-final.z64 pd.patched.z64 patches/coop4.xdelta
 `-S none` is required — the engine refuses secondary compression (djw, fgk, lzma)
 by name rather than misreading it. `xdelta3` is never a player dependency; a
 release ships the `.xdelta` and the manifest, and the player supplies the base
-ROM. Keep the generator alongside the patch (the setup build that produced the
-patched ROM), so the delta can be rebuilt from source rather than living as a
-binary blob.
+ROM. Keep the generator alongside the patch, so the delta can be rebuilt from
+source rather than living as a binary blob.
+
+### A file patched after inflate — the shape for modified setups
+
+A whole-ROM delta is the wrong tool for a **modified setup file**: setups are
+1173-compressed in the ROM, a recompressed setup shares almost nothing
+byte-wise with the original, and the "delta" is the whole file (measured on
+fojo's setups: 5363 of 5437 bytes). The delta of the *inflated* bytes is the
+actual change — 146 to 648 bytes on the same files. So a file entry may carry a
+patch of its own, applied after inflate, whatever its bytes' source:
+
+```json
+{ "name": "UsetupameZ", "replaces": "UsetupameZ", "patch": "patches/UsetupameZ.xdelta" }
+```
+
+The engine inflates the player's own vanilla file on first load, applies the
+xdelta, and re-packs it so the 1173 header carries the patched size; nothing
+downstream changes. `mkfiletable` proves each patch applies (against the
+inflated vanilla file, or the inflated rom-sourced file) before it writes the
+table, so a patch that would fail at a player's first load fails the build.
+
+The commands, from the port tree with `brew install llvm lld xdelta`:
+
+```sh
+pdt build-setups setupame setupsev                       # raw .bin under build/<romid>/files/setup/
+pdt build-file-patches --mod mod_fojo --mod-dir <mod-dir> setupame setupsev
+mkfiletable mod_fojo --workspace <mod-dir> --output <mod-dir> --rom-dir <roms>
+```
+
+`build-file-patches` inflates the vanilla file out of the base ROM, runs
+`xdelta3 -S none` against the raw build, writes `<mod-dir>/patches/U<name>Z.xdelta`,
+and upserts the manifest row. Nothing of the setup ships; the player's ROM
+supplies it and the patch supplies the change.
 
 Before packaging a release, run [modsetcheck](Modset-Check) over the mod
 folders as a set.
