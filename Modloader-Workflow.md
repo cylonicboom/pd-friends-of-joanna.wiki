@@ -186,7 +186,7 @@ table, so a patch that would fail at a player's first load fails the build.
 The commands, from the port tree with `brew install llvm lld xdelta`:
 
 ```sh
-pdt build-setups --patches --mod mod_fojo --mod-dir <mod-dir> setupame setupsev
+pdt build-setups --patches --mod-dir data/mods/mod_fojo setupame setupsev
 mkfiletable mod_fojo --workspace <mod-dir> --output <mod-dir> --rom-dir <roms>
 ```
 
@@ -197,7 +197,7 @@ verbs can also be run separately:
 
 ```sh
 pdt build-setups setupame setupsev                       # raw .bin under <root>/build/<romid>/files/setup/
-pdt build-file-patches --mod mod_fojo --mod-dir <mod-dir> setupame setupsev
+pdt build-file-patches --mod-dir data/mods/mod_fojo setupame setupsev
 ```
 
 `build-file-patches` inflates the vanilla file out of the base ROM, runs
