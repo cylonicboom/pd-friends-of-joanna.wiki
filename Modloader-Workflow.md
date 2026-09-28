@@ -102,11 +102,10 @@ mod_foo_filetable.json       # source manifest
 mod_foo_texmap.json          # persistent source texture map
 ```
 
-`pd-fojo/tools/mkfiletable` is the v4 build step for a standalone mod folder, and is the canonical writer:
+`pd-fojo/tools/mkfiletable` is the v4 build step for a standalone mod folder, and is the canonical writer. **The mod's name is its folder's name** — the engine reads it off the directory, and so do `mkfiletable`, `slugmod`, `pdt build-file-patches` and `pdt build-mod-filetable`: each takes the mod directory and derives the name from it, and a bare name that disagrees with the folder is an error rather than an override.
 
 ```sh
-mkfiletable mod_foo --workspace <mod-dir> --output <mod-dir> \
-	--vanilla pd-fojo/tools/share/pd-<romid>/files.json --rom-dir <where your ROMs are>
+mkfiletable <mod-dir> --rom-dir <where your ROMs are>
 ```
 
 `pdt build-mod-filetable` does the same job in Python and is being retired; two
@@ -187,7 +186,7 @@ The commands, from the port tree with `brew install llvm lld xdelta`:
 
 ```sh
 pdt build-setups --patches --mod-dir data/mods/mod_fojo setupame setupsev
-mkfiletable mod_fojo --workspace <mod-dir> --output <mod-dir> --rom-dir <roms>
+mkfiletable data/mods/mod_fojo --rom-dir <roms>
 ```
 
 `--patches` chains `build-file-patches` on the same names (or every setup
