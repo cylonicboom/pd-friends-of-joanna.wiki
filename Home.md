@@ -21,6 +21,19 @@ This wiki contains user and mod-author documentation for Perfect Dark / Friends 
 - [Checking a Set of Mods](Modset-Check) — for whoever assembles a release
 - [AI Lists](AI-Lists)
 
+## Making models
+
+- [Start here](Art-Start-Here): for artists. Take a model, make it your
+  own in Blender, and see it in a mod
+- [Setting up Blender and the add-on](Setting-Up-Blender-And-The-Add-on)
+- [Getting around a model or level in Blender](Getting-Around-In-Blender)
+- [Making a model from a template](Making-A-Model-From-A-Template)
+- [Installing a model into a mod](Installing-A-Model-Into-A-Mod)
+- [Model kinds](Model-Kinds)
+- [Editing textures as PNGs](Editing-Textures-As-PNGs)
+- [Seeing your model in game](Seeing-Your-Model-In-Game)
+- [Troubleshooting](Art-Troubleshooting)
+
 ## Debugging
 
 - [ImGui Debugger](ImGui-Debugger)
