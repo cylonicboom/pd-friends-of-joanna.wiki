@@ -10,8 +10,10 @@ Joanna. You won't need to know how the files work inside.
 - **pd_blendtools**, the Perfect Dark add-on for Blender. It was written by
   rafccq ([rafccq/pd_blendtools](https://github.com/rafccq/pd_blendtools),
   GPL-3). Friends of Joanna uses a fork with fixes for this workflow:
-  [cylonicboom/pd_blendtools](https://github.com/cylonicboom/pd_blendtools),
-  branch `fojo`. The fork keeps the same license and credit.
+  [cylonicboom/pd_blendtools](https://github.com/cylonicboom/pd_blendtools).
+  Download it from the fork's
+  [Releases](https://github.com/cylonicboom/pd_blendtools/releases); the
+  fork keeps the same license and credit.
 - **A Friends of Joanna checkout** with its game folder and ROM. The commands
   on these pages run from the top of the checkout. Only Python 3 is needed.
 
